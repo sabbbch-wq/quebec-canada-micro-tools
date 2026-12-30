@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <rect width="1200" height="900" fill="#0f766e"/>
+  <rect x="60" y="60" width="1080" height="780" rx="24" fill="#0f172a" fill-opacity="0.88"/>
+  <text x="120" y="180" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#5eead4">CENTRIS &amp; DUPROPRIO • EN / FR</text>
+  <text x="120" y="290" font-family="Segoe UI, Arial, sans-serif" font-size="68" font-weight="800" fill="#ffffff">100 Real Estate</text>
+  <text x="120" y="375" font-family="Segoe UI, Arial, sans-serif" font-size="68" font-weight="800" fill="#ffffff">AI Listing &amp; Follow-Up</text>
+  <text x="120" y="460" font-family="Segoe UI, Arial, sans-serif" font-size="56" font-weight="700" fill="#94a3b8">Prompt Playbook</text>
+  <text x="120" y="570" font-family="Segoe UI, Arial, sans-serif" font-size="30" fill="#e2e8f0">✓ Centris / DuProprio Descriptions &amp; Plex Ads</text>
+  <text x="120" y="630" font-family="Segoe UI, Arial, sans-serif" font-size="30" fill="#e2e8f0">✓ SMS/Email Follow-Ups &amp; Objection Handling</text>
+</svg>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quebec Subscription Audit & 14.975% Tax-Adjusted Savings</title>
+  <meta name="description" content="Free 2026 Quebec subscription audit calculator with 14,975 % TPS+TVQ tax-adjusted savings &amp; 5-year CELI/TFSA growth estimator. Bilingual EN/FR, Law 25 safe." />
+  <link rel="canonical" href="https://qc-micro-tools.pages.dev/batch-a/biz-05-sub-audit/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Quebec Subscription Audit &amp; 14.975% Tax-Adjusted Savings" />
+  <meta property="og:description" content="Free 2026 Quebec subscription audit calculator with 14,975 % TPS+TVQ tax-adjusted savings &amp; 5-year CELI/TFSA growth estimator. Bilingual EN/FR, Law 25 safe." />
+  <meta property="og:url" content="https://qc-micro-tools.pages.dev/batch-a/biz-05-sub-audit/" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Quebec Subscription Audit & 14.975% Tax-Adjusted Savings","url":"https://qc-micro-tools.pages.dev/batch-a/biz-05-sub-audit/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"}}</script>
+  <script src="../../shared/i18n.js"></script>
+  <script src="../../shared/quebec-rules.js"></script>
+  <script src="../../shared/ui.js"></script>
+</head>
+<body>
+  <main class="av-container">
+    <section class="av-hero">
+      <h1 data-i18n="title">Subscription Audit & 14.975% Tax-Adjusted Savings</h1>
+      <p data-i18n="subtitle">Check off subscriptions you can cancel and see real Quebec GST+QST savings & 5-year TFSA/CELI growth.</p>
+    </section>
+
+    <div class="av-grid">
+      <section class="av-card">
+        <h2 data-i18n="inputs.title">Add Subscription</h2>
+        <div class="av-field">
+          <label for="subName" data-i18n="field.name">Service Name</label>
+          <input id="subName" type="text" placeholder="e.g., Streaming / Gym / SaaS" />
+        </div>
+        <div class="av-row">
+          <div class="av-field">
+            <label for="subPrice" data-i18n="field.price">Pre-Tax Price ($ CAD)</label>
+            <input id="subPrice" type="number" value="15.99" min="0" step="0.5" />
+          </div>
+          <div class="av-field">
+            <label for="subCycle" data-i18n="field.cycle">Billing Cycle</label>
+            <select id="subCycle">
+              <option value="monthly" data-i18n="opt.monthly">Monthly</option>
+              <option value="annual" data-i18n="opt.annual">Annual</option>
+            </select>
+          </div>
+        </div>
+        <div class="av-field" style="display:flex;align-items:center;gap:8px;">
+          <input id="subTaxable" type="checkbox" checked style="width:auto;" />
+          <label for="subTaxable" style="margin:0;" data-i18n="field.taxable">Apply 14.975% QC Tax (GST + QST)</label>
+        </div>
+        <button id="addSubBtn" class="av-btn" type="button" data-i18n="btn.add">+ Add Subscription</button>
+
+        <hr style="border:none;border-top:1px solid var(--border);margin:18px 0;" />
+        <table class="av-table">
+          <thead>
+            <tr>
+              <th data-i18n="col.cancel">Cancel?</th>
+              <th data-i18n="col.service">Service</th>
+              <th style="text-align:right;" data-i18n="col.moCost">/ Mo (Tax Inc.)</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="subListBody"></tbody>
+        </table>
+      </section>
+
+      <section class="av-card">
+        <h2 data-i18n="results.title">Tax-Adjusted Savings</h2>
+        <div class="av-stat-grid">
+          <div class="av-stat">
+            <div class="av-stat-label" data-i18n="res.totalMo">Total Monthly</div>
+            <div class="av-stat-value" id="outTotalMo">$0</div>
+          </div>
+          <div class="av-stat">
+            <div class="av-stat-label" data-i18n="res.totalYr">Total Annual</div>
+            <div class="av-stat-value" id="outTotalYr">$0</div>
+          </div>
+          <div class="av-stat">
+            <div class="av-stat-label" data-i18n="res.saveYr">Annual Savings</div>
+            <div class="av-stat-value success" id="outSaveYr">$0</div>
+          </div>
+          <div class="av-stat">
+            <div class="av-stat-label" data-i18n="res.celi5yr">5-Yr CELI (5%)</div>
+            <div class="av-stat-value success" id="outCeli5Yr">$0</div>
+          </div>
+        </div>
+        <div style="margin-top:16px;padding:14px;border-radius:10px;background:#f0fdfa;border:1px solid #99f6e4;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span style="font-size:0.9rem;font-weight:600;color:#0f766e;">Track your full EN/FR Budget, Debt Snowball &amp; CELI/CELIAPP/REER:</span>
+          <a class="av-btn" href="https://sabbath61.gumroad.com/l/gvwajkc" target="_blank" rel="noopener" style="text-decoration:none;font-size:0.85rem;">Get Spreadsheet ($9 CAD)</a>
+        </div>
+        <div class="av-ad-slot" data-i18n="shared.ad.placeholder">
+          Sponsored / Affiliate Slot (Active only with consent)
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

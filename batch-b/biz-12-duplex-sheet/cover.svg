@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg2)"/>
+  <rect x="70" y="70" width="1060" height="760" rx="28" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.2"/>
+  <text x="120" y="180" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#7dd3fc">QUEBEC REAL ESTATE INVESTOR PACK (EN/FR)</text>
+  <text x="120" y="290" font-family="Segoe UI, Arial, sans-serif" font-size="66" font-weight="800" fill="#ffffff">Quebec Plex Deal Analyzer</text>
+  <text x="120" y="375" font-family="Segoe UI, Arial, sans-serif" font-size="56" font-weight="700" fill="#ffffff">&amp; 2026 TAL Rent Worksheet</text>
+  <text x="120" y="455" font-family="Segoe UI, Arial, sans-serif" font-size="36" fill="#cbd5e1">Duplex • Triplex • Quadruplex • Welcome Tax</text>
+  <rect x="120" y="540" width="960" height="200" rx="16" fill="#0f172a" fill-opacity="0.55" stroke="#7dd3fc" stroke-opacity="0.4"/>
+  <text x="160" y="615" font-family="Segoe UI, Arial, sans-serif" font-size="32" fill="#f8fafc">✓ Automated NOI, Cap Rate &amp; 2026 Droits de Mutation</text>
+  <text x="160" y="675" font-family="Segoe UI, Arial, sans-serif" font-size="32" fill="#f8fafc">✓ Unit-by-Unit TAL 2026 Rent Increase Calculator</text>
+</svg>

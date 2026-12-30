@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>1920x1080 Focus Study Loop Background Generator</title>
+</head>
+<body style="font-family:sans-serif;background:#0f172a;color:#f8fafc;padding:24px;">
+  <h1>1920×1080 Study Loop Canvas Generator</h1>
+  <p>Generates a royalty-free atmospheric study background PNG for FFmpeg (<code>bg.png</code>).</p>
+  <button onclick="downloadPng()" style="padding:10px 16px;background:#0f766e;color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:700;">Download bg.png (1920x1080)</button>
+  <br/><br/>
+  <canvas id="c" width="1920" height="1080" style="max-width:100%;border:1px solid #334155;border-radius:8px;"></canvas>
+  <script>
+    const ctx = document.getElementById('c').getContext('2d');
+    const g = ctx.createLinearGradient(0, 0, 1920, 1080);
+    g.addColorStop(0, '#0f172a'); g.addColorStop(0.5, '#134e4a'); g.addColorStop(1, '#1e1b4b');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 1920, 1080);
+    for (let i = 0; i < 180; i++) {
+      ctx.fillStyle = `rgba(255,255,255,${Math.random() * 0.25})`;
+      ctx.beginPath();
+      ctx.arc(Math.random() * 1920, Math.random() * 1080, Math.random() * 2.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.fillStyle = 'rgba(255,255,255,0.85)';
+    ctx.font = 'bold 64px Segoe UI, sans-serif';
+    ctx.fillText('DEEP FOCUS • 60 MIN STUDY SESSION', 140, 520);
+    ctx.fillStyle = 'rgba(94,234,212,0.85)';
+    ctx.font = '32px Segoe UI, sans-serif';
+    ctx.fillText('Ambient Rain & Lo-Fi • No Mid-Roll Ads', 140, 580);
+    function downloadPng() {
+      const a = document.createElement('a');
+      a.download = 'bg.png';
+      a.href = document.getElementById('c').toDataURL('image/png');
+      a.click();
+    }
+  </script>
+</body>
+</html>

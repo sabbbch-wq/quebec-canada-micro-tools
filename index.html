@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="IHLPA6QDdszKHsbPVV1aF16eE3M0XqAKTcfLrjo0TPs" />
+  <meta name="google-adsense-account" content="ca-pub-7002863100850774" />
+  <meta name="description" content="19 free bilingual (EN/FR) Quebec &amp; Canadian calculators: 2026 Welcome Tax, Mortgage Penalty, Duplex/TAL, SAAQ Used Car QST, $30k TPS/TVQ Tracker &amp; Hydro-Québec EV Estimator. 100% client-side, Law 25 compliant." />
+  <meta property="og:title" content="QC Micro-Tools — 19 Free Bilingual Quebec Calculators &amp; Utilities" />
+  <meta property="og:description" content="100% client-side, zero-tracker Quebec financial, real estate, and productivity tools." />
+  <meta property="og:url" content="https://qc-micro-tools.pages.dev/" />
+  <title>QC Micro-Tools — Bilingual Financial &amp; Productivity Suite</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "QC Micro-Tools",
+    "url": "https://qc-micro-tools.pages.dev/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "inLanguage": ["en", "fr"],
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CAD" }
+  }
+  </script>
+  <script src="shared/i18n.js"></script>
+  <script src="shared/ui.js"></script>
+</head>
+<body>
+  <main class="av-container">
+    <section class="av-hero">
+      <span class="av-hero-badge">Quebec 2026 • Law 25 Local</span>
+      <h1 data-i18n="title">QC Micro-Tools</h1>
+      <p data-i18n="subtitle">19 bilingual financial, real estate, tax, and developer utilities running 100% locally in your browser.</p>
+      <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;" id="catFilters">
+        <button class="av-btn" type="button" data-cat="all">All (19)</button>
+        <button class="av-btn av-btn-outline" type="button" data-cat="finance">Finance &amp; Tax</button>
+        <button class="av-btn av-btn-outline" type="button" data-cat="realestate">Real Estate</button>
+        <button class="av-btn av-btn-outline" type="button" data-cat="auto">Auto &amp; Energy</button>
+        <button class="av-btn av-btn-outline" type="button" data-cat="creator">AI &amp; Creator</button>
+      </div>
+    </section>
+
+    <div class="av-grid" id="portalGrid"></div>
+
+    <section class="av-card" style="margin-top:28px;">
+      <h2 style="margin-top:0;">Downloadable Spreadsheets &amp; Business Kits</h2>
+      <div class="av-grid" id="gumroadGrid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;"></div>
+    </section>
+
+    <div class="av-ad-slot" data-i18n="shared.ad.placeholder">Sponsored / Affiliate Slot (Active only with consent)</div>
+  </main>
+  <script>
+    AV_I18N.registerTranslations({
+      en: { title: 'QC Micro-Tools', subtitle: '19 bilingual financial, real estate, tax, and developer utilities running 100% locally in your browser.' },
+      fr: { title: 'Micro-Outils QC', subtitle: '19 utilitaires bilingues (finance, immobilier, impôts et développement) exécutés 100 % localement dans votre navigateur.' }
+    });
+    AV_UI.initShell({ sharedPath: 'shared' });
+
+    const apps = [
+      ['Mortgage & 2026 Welcome Tax', 'Semi-annual compounding, 3-mo/IRD penalty & Droits de Mutation', 'realestate', 'batch-a/biz-01-mortgage-calc/index.html'],
+      ['Quebec Plex & TAL 2026 Calc', 'Duplex/Triplex NOI, Cap Rate & 5.9% TAL rent estimator', 'realestate', 'batch-a/biz-06-duplex-calc/index.html'],
+      ['Real Estate AI Directory', 'Searchable directory of Centris/DuProprio AI tools', 'realestate', 'batch-e/biz-41-realtor-ai-dir/index.html'],
+      ['Freelance Tax & $30k Tracker', '4-quarter TPS/TVQ threshold & 14.975% reserve calculator', 'finance', 'batch-a/biz-03-freelance-tax/index.html'],
+      ['Subscription Audit (14.975%)', 'Tax-adjusted recurring savings & 5-year CELI projection', 'finance', 'batch-a/biz-05-sub-audit/index.html'],
+      ['Side-Hustle Net Hourly Rate', 'True after-tax hourly rate including unpaid admin hours', 'finance', 'batch-a/biz-08-hustle-rate/index.html'],
+      ['Used Car Flip & SAAQ QST', 'Red Book <10yr QST rule, parts, labor & ROI calculator', 'auto', 'batch-a/biz-02-car-flip-calc/index.html'],
+      ['Hydro-Québec EV & Solar Calc', 'Tarif D ($0.069–$0.1065/kWh) vs gas & solar payback', 'auto', 'batch-a/biz-07-ev-solar-calc/index.html'],
+      ['Quebec EV & Hybrid Directory', 'Circuit Électrique partners & independent EV shops', 'auto', 'batch-e/biz-42-ev-dir/index.html'],
+      ['AI Prompt Token & Cost Calc', 'Compare 30-day API costs across 8 major LLMs locally', 'creator', 'batch-a/biz-04-token-calc/index.html'],
+      ['Pet Calorie (RER/MER) Calc', 'Veterinary daily kcal & cup portion planner', 'finance', 'batch-a/biz-09-pet-calorie/index.html'],
+      ['Wedding & Event Catering Calc', 'SAQ wine, beer, ice & catering budget with 14.975% tax', 'finance', 'batch-a/biz-10-event-calc/index.html'],
+      ['Remote Quebec Gig Board', 'Curated EN/FR remote & freelance roles in Eastern Time', 'finance', 'batch-c/biz-26-remote-board/index.html'],
+      ['Money Myth-Busters Hub', 'Quick links to core Quebec financial calculators', 'finance', 'batch-c/biz-28-money-reels/index.html'],
+      ['Google Review Reply Generator', 'Instant EN/FR Québécois-friendly review responses', 'creator', 'batch-e/biz-44-review-replies/index.html'],
+      ['YouTube Thumbnail & Title Tester', 'Light/Dark mobile feed previewer & CTR title scorer', 'creator', 'batch-e/biz-47-yt-tester/index.html'],
+      ['CSV / JSON / SQL Converter', 'Client-side data formatter with zero server uploads', 'creator', 'batch-e/biz-48-data-converter/index.html'],
+      ['Law 25 Bio-Link Generator', 'Export a zero-tracker single-file HTML bio page', 'creator', 'batch-e/biz-49-qr-biolink/index.html'],
+      ['Brand & Domain Name Generator', 'Bilingual brand & .ca domain ideas', 'creator', 'batch-e/biz-50-name-gen/index.html']
+    ];
+
+    function renderApps(cat = 'all') {
+      const list = cat === 'all' ? apps : apps.filter((a) => a[2] === cat);
+      document.getElementById('portalGrid').innerHTML = list.map(([name, desc, c, href]) =>
+        `<a class="av-card" href="${href}" style="text-decoration:none;color:inherit;display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--primary);margin-bottom:6px;">${c}</div>
+            <h2 style="margin:0 0 6px;">${name}</h2>
+            <p style="margin:0;font-size:0.86rem;color:var(--muted);">${desc}</p>
+          </div>
+          <div style="margin-top:14px;font-size:0.82rem;font-weight:600;color:var(--primary);">Open Tool →</div>
+        </a>`
+      ).join('');
+    }
+
+    document.querySelectorAll('#catFilters button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#catFilters button').forEach((b) => b.classList.add('av-btn-outline'));
+        btn.classList.remove('av-btn-outline');
+        renderApps(btn.getAttribute('data-cat'));
+      });
+    });
+    renderApps('all');
+
+    const packs = [
+      ['Quebec Plex & 2026 TAL Pack', '$14 CAD', 'https://sabbath61.gumroad.com/l/lecltw'],
+      ['EN/FR Budget & CELIAPP/REER', '$9 CAD', 'https://sabbath61.gumroad.com/l/gvwajkc'],
+      ['15 SMB SOPs + Law 25 & Bill 96', '$15 CAD', 'https://sabbath61.gumroad.com/l/vmfjlb'],
+      ['Contractor RBQ & TPS/TVQ Docs', '$12 CAD', 'https://sabbath61.gumroad.com/l/gihmml'],
+      ['120 SaaS/Notion SVG Icons', '$9 CAD', 'https://sabbath61.gumroad.com/l/mswhij'],
+      ['Car & Winter Tire Logbook', '$6 CAD', 'https://sabbath61.gumroad.com/l/gdryjl'],
+      ['100 Real Estate AI Prompts', '$11 CAD', 'https://sabbath61.gumroad.com/l/lreymg'],
+      ['5 EN/FR ATS Resume Templates', '$8 CAD', 'https://sabbath61.gumroad.com/l/ttptpp'],
+      ['150 Short-Form Video Hooks', '$7 CAD', 'https://sabbath61.gumroad.com/l/cnwqpw'],
+      ['Etsy SEO & 50 Title Formulas', '$8 CAD', 'https://sabbath61.gumroad.com/l/fkecqg']
+    ];
+    document.getElementById('gumroadGrid').innerHTML = packs.map(([title, price, url]) =>
+      `<a class="av-stat" href="${url}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <span style="font-weight:600;font-size:0.86rem;">${title}</span>
+        <span style="font-weight:700;font-size:0.82rem;color:var(--primary);white-space:nowrap;">${price}</span>
+      </a>`
+    ).join('');
+  </script>
+</body>
+</html>

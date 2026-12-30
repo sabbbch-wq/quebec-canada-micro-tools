@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EN/FR Google Review Reply Generator (Quebec SMBs)</title>
+  <meta name="description" content="Free 2026 EN/FR Google review reply generator for Quebec SMBs (réponse avis Google PME Québec). Bill 96 &amp; Law 25 friendly bilingual templates in 1 click." />
+  <link rel="canonical" href="https://qc-micro-tools.pages.dev/batch-e/biz-44-review-replies/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="EN/FR Google Review Reply Generator (Quebec SMBs)" />
+  <meta property="og:description" content="Free 2026 EN/FR Google review reply generator for Quebec SMBs (réponse avis Google PME Québec). Bill 96 &amp; Law 25 friendly bilingual templates in 1 click." />
+  <meta property="og:url" content="https://qc-micro-tools.pages.dev/batch-e/biz-44-review-replies/" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"EN/FR Google Review Reply Generator (Quebec SMBs)","url":"https://qc-micro-tools.pages.dev/batch-e/biz-44-review-replies/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"}}</script>
+  <script src="../../shared/i18n.js"></script>
+  <script src="../../shared/ui.js"></script>
+</head>
+<body>
+  <main class="av-container">
+    <section class="av-hero">
+      <h1 data-i18n="title">EN/FR Google Review Reply Generator (Québécois-Friendly)</h1>
+      <p data-i18n="subtitle">Generate warm, professional bilingual replies for 5-star, 3-star, and 1-star Google reviews in 1 click.</p>
+    </section>
+    <div class="av-grid">
+      <section class="av-card">
+        <div class="av-field">
+          <label for="custName" data-i18n="f.name">Customer Name</label>
+          <input id="custName" type="text" value="Marc" />
+        </div>
+        <div class="av-field">
+          <label for="bizName" data-i18n="f.biz">Your Business Name</label>
+          <input id="bizName" type="text" value="Atelier Nord" />
+        </div>
+        <div class="av-field">
+          <label for="rating" data-i18n="f.rating">Review Tone / Rating</label>
+          <select id="rating">
+            <option value="5">5 Stars — Grateful & Warm</option>
+            <option value="3">3 Stars — Constructive & Appreciative</option>
+            <option value="1">1 Star — Calm & De-escalating</option>
+          </select>
+        </div>
+        <button id="genBtn" class="av-btn" type="button" data-i18n="btn">Generate Reply</button>
+      </section>
+      <section class="av-card">
+        <h2 data-i18n="res.title">Ready-to-Paste Reply</h2>
+        <textarea id="outReply" rows="6" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;"></textarea>
+        <div class="av-ad-slot" data-i18n="shared.ad.placeholder">Sponsored / Affiliate Slot (Active only with consent)</div>
+      </section>
+    </div>
+  </main>
+  <script>
+    AV_I18N.registerTranslations({
+      en: { title: 'EN/FR Google Review Reply Generator (Québécois-Friendly)', subtitle: 'Generate warm, professional bilingual replies for 5-star, 3-star, and 1-star Google reviews.', 'f.name': 'Customer Name', 'f.biz': 'Your Business Name', 'f.rating': 'Review Tone / Rating', btn: 'Generate Reply', 'res.title': 'Ready-to-Paste Reply' },
+      fr: { title: 'Générateur de réponses aux avis Google (Québec FR/EN)', subtitle: 'Créez des réponses chaleureuses et professionnelles pour vos avis 5, 3 ou 1 étoile.', 'f.name': 'Prénom du client', 'f.biz': 'Nom de votre entreprise', 'f.rating': 'Ton / Note de l’avis', btn: 'Générer la réponse', 'res.title': 'Réponse prête à copier' }
+    });
+    AV_UI.initShell();
+    const tpls = {
+      en: {
+        '5': (c, b) => `Thank you so much, ${c}! We're thrilled you had a great experience with ${b}. Looking forward to serving you again soon!`,
+        '3': (c, b) => `Thanks for your honest feedback, ${c}. At ${b}, we're always looking to improve—feel free to reach out so we can make your next visit 5-star!`,
+        '1': (c, b) => `Hi ${c}, we're truly sorry to hear about your experience at ${b}. Please contact us directly so our team can make this right.`
+      },
+      fr: {
+        '5': (c, b) => `Merci beaucoup ${c} ! Toute l'équipe de ${b} est ravie de vous avoir servi. Au plaisir de vous revoir très bientôt !`,
+        '3': (c, b) => `Merci pour votre retour constructif, ${c}. Chez ${b}, nous cherchons toujours à nous améliorer—n'hésitez pas à nous écrire pour votre prochaine visite !`,
+        '1': (c, b) => `Bonjour ${c}, nous sommes sincèrement désolés de votre expérience chez ${b}. Écrivez-nous directement afin que nous puissions corriger la situation rapidement.`
+      }
+    };
+    function generate() {
+      const lang = AV_I18N.getLang();
+      const c = document.getElementById('custName').value.trim() || 'Client';
+      const b = document.getElementById('bizName').value.trim() || 'Notre équipe';
+      const r = document.getElementById('rating').value;
+      document.getElementById('outReply').value = tpls[lang][r](c, b);
+    }
+    document.getElementById('genBtn').addEventListener('click', generate);
+    document.addEventListener('av:langchange', generate);
+    generate();
+  </script>
+</body>
+</html>

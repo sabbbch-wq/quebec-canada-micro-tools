@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Remote & Bilingual Quebec Gig Board (EN/FR)</title>
+  <meta name="description" content="Curated 2026 remote &amp; bilingual Quebec job board (emplois télétravail Québec EN/FR &amp; piges) for Eastern Time SaaS, customer success &amp; freelance talent." />
+  <link rel="canonical" href="https://qc-micro-tools.pages.dev/batch-c/biz-26-remote-board/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Remote &amp; Bilingual Quebec Gig Board (EN/FR)" />
+  <meta property="og:description" content="Curated 2026 remote &amp; bilingual Quebec job board (emplois télétravail Québec EN/FR &amp; piges) for Eastern Time SaaS, customer success &amp; freelance talent." />
+  <meta property="og:url" content="https://qc-micro-tools.pages.dev/batch-c/biz-26-remote-board/" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Remote & Bilingual Quebec Gig Board (EN/FR)","url":"https://qc-micro-tools.pages.dev/batch-c/biz-26-remote-board/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"}}</script>
+  <script src="../../shared/i18n.js"></script>
+  <script src="../../shared/ui.js"></script>
+</head>
+<body>
+  <main class="av-container">
+    <section class="av-hero">
+      <h1 data-i18n="title">Remote & Bilingual Quebec Gig Board</h1>
+      <p data-i18n="subtitle">Curated EN/FR remote roles and freelance gigs for Quebec & Eastern Time talent.</p>
+    </section>
+    <section class="av-card">
+      <div class="av-field">
+        <input id="searchBox" type="text" placeholder="Filter by role, skill, or contract..." data-i18n-placeholder="search.ph" />
+      </div>
+      <div id="jobList"></div>
+      <div style="margin-top:16px;padding:14px;border-radius:10px;background:#f0fdfa;border:1px solid #99f6e4;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span style="font-size:0.9rem;font-weight:600;color:#0f766e;">Applying to bilingual Quebec remote roles? Get 5 ATS-ready EN/FR Resume Templates:</span>
+        <a class="av-btn" href="https://sabbath61.gumroad.com/l/ttptpp" target="_blank" rel="noopener" style="text-decoration:none;font-size:0.85rem;">Get Resume Kit ($8 CAD)</a>
+      </div>
+      <div class="av-ad-slot" data-i18n="shared.ad.placeholder">Sponsored / Affiliate Slot (Active only with consent)</div>
+    </section>
+  </main>
+  <script>
+    AV_I18N.registerTranslations({
+      en: { title: 'Remote & Bilingual Quebec Gig Board', subtitle: 'Curated EN/FR remote roles and freelance gigs for Quebec & Eastern Time talent.', 'search.ph': 'Filter by role, skill, or contract...' },
+      fr: { title: 'Babillard d’emplois à distance et piges bilingues (QC)', subtitle: 'Postes à distance EN/FR et contrats sélectionnés pour le Québec.', 'search.ph': 'Filtrer par poste, compétence ou contrat...' }
+    });
+    AV_UI.initShell();
+    let jobs = [
+      { title: 'Bilingual Customer Success Specialist (EN/FR)', company: 'SaaS North', type: 'Full-Time Remote', pay: '$58k–$68k CAD', region: 'Quebec / Canada', url: '#' },
+      { title: 'Part-Time French Copywriter & QA', company: 'Atelier Web QC', type: 'Contract / Freelance', pay: '$40–$55/hr CAD', region: 'Remote (QC)', url: '#' }
+    ];
+    function render() {
+      const q = (document.getElementById('searchBox').value || '').toLowerCase();
+      const filtered = jobs.filter((j) => (j.title + j.company + j.type).toLowerCase().includes(q));
+      document.getElementById('jobList').innerHTML = filtered.map((j) =>
+        `<div style="padding:14px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <div><strong>${j.title}</strong><div style="font-size:0.86rem;color:var(--muted);">${j.company} • ${j.type} • ${j.region}</div></div>
+          <div style="text-align:right;"><span style="font-weight:700;color:var(--primary);display:block;margin-bottom:4px;">${j.pay}</span><a class="av-btn" href="${j.url}" style="text-decoration:none;font-size:0.8rem;padding:6px 10px;">Apply</a></div>
+        </div>`
+      ).join('');
+    }
+    fetch('jobs.json').then((r) => (r.ok ? r.json() : jobs)).then((d) => { if (Array.isArray(d)) jobs = d; render(); }).catch(render);
+    document.getElementById('searchBox').addEventListener('input', render);
+    render();
+  </script>
+</body>
+</html>

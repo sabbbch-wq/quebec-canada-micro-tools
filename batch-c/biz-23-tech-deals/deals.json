@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Refurbished ThinkPad T14 Gen 3 (16GB/512GB)",
+    "category": "Laptops / Dev",
+    "regularPrice": 999,
+    "dealPrice": 469,
+    "currency": "CAD",
+    "note": "Best value Linux/Windows dev machine under $500 CAD.",
+    "url": "https://example.com/aff/thinkpad-t14"
+  },
+  {
+    "title": "Cloudflare Pages + Workers Free Tier",
+    "category": "Hosting ($0)",
+    "regularPrice": 20,
+    "dealPrice": 0,
+    "currency": "CAD",
+    "note": "Unlimited static sites & 100k Worker requests/day free.",
+    "url": "https://workers.cloudflare.com"
+  }
+]

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quebec Freelance Tax & $30k Small-Supplier GST/QST Tracker</title>
+  <meta name="description" content="Free 2026 Quebec freelance tax &amp; $30k small-supplier TPS/TVQ (GST/QST) tracker. Calculate Revenu Québec &amp; RRQ/QPP reserves for travailleur autonome in EN/FR." />
+  <link rel="canonical" href="https://qc-micro-tools.pages.dev/batch-a/biz-03-freelance-tax/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Quebec Freelance Tax &amp; $30k Small-Supplier GST/QST Tracker" />
+  <meta property="og:description" content="Free 2026 Quebec freelance tax &amp; $30k small-supplier TPS/TVQ (GST/QST) tracker. Calculate Revenu Québec &amp; RRQ/QPP reserves for travailleur autonome in EN/FR." />
+  <meta property="og:url" content="https://qc-micro-tools.pages.dev/batch-a/biz-03-freelance-tax/" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Quebec Freelance Tax & $30k Small-Supplier GST/QST Tracker","url":"https://qc-micro-tools.pages.dev/batch-a/biz-03-freelance-tax/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"}}</script>
+  <script src="../../shared/i18n.js"></script>
+  <script src="../../shared/quebec-rules.js"></script>
+  <script src="../../shared/ui.js"></script>
+</head>
+<body>
+  <main class="av-container">
+    <section class="av-hero">
+      <h1 data-i18n="title">Quebec Freelance Tax & $30k Small-Supplier Tracker</h1>
+      <p data-i18n="subtitle">Track your 4-quarter rolling $30,000 CAD threshold and reserve 5% GST + 9.975% QST + income tax.</p>
+    </section>
+
+    <div class="av-grid">
+      <section class="av-card">
+        <h2 data-i18n="inputs.title">Revenue & Tax Settings</h2>
+        <div class="av-field">
+          <label for="rollingRev" data-i18n="field.rollingRev">4-Quarter Rolling Gross Revenue ($ CAD)</label>
+          <input id="rollingRev" type="number" value="24500" min="0" step="500" />
+        </div>
+        <div class="av-row">
+          <div class="av-field">
+            <label for="invoiceAmt" data-i18n="field.invoiceAmt">Current Invoice (Pre-Tax $)</label>
+            <input id="invoiceAmt" type="number" value="2500" min="0" step="100" />
+          </div>
+          <div class="av-field">
+            <label for="expenses" data-i18n="field.expenses">Deductible Expenses ($)</label>
+            <input id="expenses" type="number" value="350" min="0" step="50" />
+          </div>
+        </div>
+        <div class="av-row">
+          <div class="av-field">
+            <label for="taxPct" data-i18n="field.taxPct">Income Tax + QPP/RRQ Reserve (%)</label>
+            <input id="taxPct" type="number" value="28" min="0" max="60" step="1" />
+          </div>
+          <div class="av-field" style="display:flex;align-items:center;gap:8px;padding-top:22px;">
+            <input id="isRegistered" type="checkbox" style="width:auto;" />
+            <label for="isRegistered" style="margin:0;" data-i18n="field.isRegistered">GST/QST Registered</label>
+          </div>
+        </div>
+
+        <div style="margin-top:16px;">
+          <div style="display:flex;justify-content:space-between;font-size:0.85rem;font-weight:600;margin-bottom:6px;">
+            <span data-i18n="threshold.label">$30,000 Small-Supplier Threshold</span>
+            <span id="thresholdPct">0%</span>
+          </div>
+          <div style="height:12px;background:var(--surface-2);border-radius:999px;overflow:hidden;border:1px solid var(--border);">
+            <div id="thresholdBar" style="height:100%;width:0%;background:var(--primary);transition:width 0.2s ease;"></div>
+          </div>
+          <p id="thresholdStatus" style="font-size:0.84rem;margin:8px 0 0;color:var(--muted);"></p>
+        </div>
+      </section>
+
+      <section class="av-card">
+        <h2 data-i18n="results.title">Invoice & Reserve Breakdown</h2>
+        <div class="av-stat-grid">
+          <div class="av-stat">
+            <div class="av-stat-label" data-i18n="res.invoiceTotal">Total to Bill Client</div>
+            <div class="av-stat-value" id="outInvoiceTotal">$0</div>
+          </div>
+          <div class="av-stat">
+            <div class="av-stat-label" data-i18n="res.netTakeHome">Net Take-Home</div>
+            <div class="av-stat-value success" id="outTakeHome">$0</div>
+          </div>
+          <div class="av-stat">
+            <div class="av-stat-label" data-i18n="res.taxReserve">GST/QST to Remit</div>
+            <div class="av-stat-value" id="outSalesTax">$0</div>
+          </div>
+          <div class="av-stat">
+            <div class="av-stat-label" data-i18n="res.incomeReserve">Income Tax Reserve</div>
+            <div class="av-stat-value danger" id="outIncomeTax">$0</div>
+          </div>
+        </div>
+
+        <table class="av-table">
+          <tbody>
+            <tr>
+              <td data-i18n="res.gst">GST (5%)</td>
+              <td style="text-align:right;" id="outGst">$0</td>
+            </tr>
+            <tr>
+              <td data-i18n="res.qst">QST (9.975%)</td>
+              <td style="text-align:right;" id="outQst">$0</td>
+            </tr>
+            <tr>
+              <td data-i18n="res.netProfit">Taxable Net Profit (Invoice - Expenses)</td>
+              <td style="text-align:right;" id="outNetProfit">$0</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="margin-top:16px;padding:14px;border-radius:10px;background:#f0fdfa;border:1px solid #99f6e4;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span style="font-size:0.9rem;font-weight:600;color:#0f766e;">Want the EN/FR Personal &amp; Side-Hustle Budget + CELI/REER Pack?</span>
+          <a class="av-btn" href="https://sabbath61.gumroad.com/l/gvwajkc" target="_blank" rel="noopener" style="text-decoration:none;font-size:0.85rem;">Get Pack ($9 CAD)</a>
+        </div>
+        <div class="av-ad-slot" data-i18n="shared.ad.placeholder">
+          Sponsored / Affiliate Slot (Active only with consent)
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

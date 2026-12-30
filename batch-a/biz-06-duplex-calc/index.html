@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quebec Plex (Duplex/Triplex) Cash-Flow, Cap-Rate & TAL Estimator</title>
+  <meta name="description" content="Free 2026 Quebec duplex &amp; triplex cash-flow, cap rate &amp; TAL (Tribunal administratif du logement) rent increase calculator. Bilingual EN/FR, semi-annual compounding." />
+  <link rel="canonical" href="https://qc-micro-tools.pages.dev/batch-a/biz-06-duplex-calc/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Quebec Plex (Duplex/Triplex) Cash-Flow, Cap-Rate &amp; TAL Estimator" />
+  <meta property="og:description" content="Free 2026 Quebec duplex &amp; triplex cash-flow, cap rate &amp; TAL (Tribunal administratif du logement) rent increase calculator. Bilingual EN/FR, semi-annual compounding." />
+  <meta property="og:url" content="https://qc-micro-tools.pages.dev/batch-a/biz-06-duplex-calc/" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Quebec Plex (Duplex/Triplex) Cash-Flow, Cap-Rate & TAL Estimator","url":"https://qc-micro-tools.pages.dev/batch-a/biz-06-duplex-calc/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"}}</script>
+  <script src="../../shared/i18n.js"></script>
+  <script src="../../shared/quebec-rules.js"></script>
+  <script src="../../shared/ui.js"></script>
+</head>
+<body>
+  <main class="av-container">
+    <section class="av-hero">
+      <h1 data-i18n="title">Quebec Plex Cash-Flow, Cap-Rate & TAL Estimator</h1>
+      <p data-i18n="subtitle">Analyze Duplex/Triplex deals with Canadian semi-annual mortgage compounding & 2026 TAL rent guidelines.</p>
+    </section>
+
+    <div class="av-grid">
+      <section class="av-card">
+        <h2 data-i18n="inputs.title">Property & Financing</h2>
+        <div class="av-row">
+          <div class="av-field">
+            <label for="price" data-i18n="field.price">Purchase Price ($ CAD)</label>
+            <input id="price" type="number" value="650000" min="0" step="5000" />
+          </div>
+          <div class="av-field">
+            <label for="downPct" data-i18n="field.downPct">Down Payment (%)</label>
+            <input id="downPct" type="number" value="20" min="5" max="100" step="1" />
+          </div>
+        </div>
+        <div class="av-row">
+          <div class="av-field">
+            <label for="rate" data-i18n="field.rate">Mortgage Rate (% Fixed)</label>
+            <input id="rate" type="number" value="4.49" min="0" max="20" step="0.05" />
+          </div>
+          <div class="av-field">
+            <label for="amort" data-i18n="field.amort">Amortization (Years)</label>
+            <input id="amort" type="number" value="25" min="5" max="30" />
+          </div>
+        </div>
+        <div class="av-row">
+          <div class="av-field">
+            <label for="grossRent" data-i18n="field.grossRent">Total Monthly Rent ($)</label>
+            <input id="grossRent" type="number" value="3800" min="0" step="50" />
+          </div>
+          <div class="av-field">
+            <label for="vacancyPct" data-i18n="field.vacancyPct">Vacancy Allowance (%)</label>
+            <input id="vacancyPct" type="number" value="3" min="0" max="25" step="0.5" />
+          </div>
+        </div>
+        <div class="av-row">
+          <div class="av-field">
+            <label for="taxesYr" data-i18n="field.taxesYr">Municipal & School Taxes ($/yr)</label>
+            <input id="taxesYr" type="number" value="5200" min="0" step="100" />
+          </div>
+          <div class="av-field">
+            <label for="opsYr" data-i18n="field.opsYr">Insurance + Maint. + Snow ($/yr)</label>
+            <input id="opsYr" type="number" value="4200" min="0" step="100" />
+          </div>
+        </div>
+      </section>
+
+      <section class="av-card">
+        <h2 data-i18n="results.title">Deal Analysis & 2026 TAL</h2>
+        <div class="av-stat-grid">
+          <div class="av-stat">
+            <div class="av-stat-label" data-i18n="res.cashFlow">Monthly Cash-Flow</div>
+            <div class="av-stat-value" id="outCashFlow">$0</div>
+          </div>
+          <div class="av-stat">
+            <div class="av-stat-label" data-i18n="res.capRate">Cap Rate</div>
+            <div class="av-stat-value" id="outCapRate">0%</div>
+          </div>
+          <div class="av-stat">
+            <div class="av-stat-label" data-i18n="res.coc">Cash-on-Cash</div>
+            <div class="av-stat-value" id="outCoc">0%</div>
+          </div>
+          <div class="av-stat">
+            <div class="av-stat-label" data-i18n="res.mortgage">Mortgage / Mo</div>
+            <div class="av-stat-value" id="outMortgage">$0</div>
+          </div>
+        </div>
+
+        <table class="av-table">
+          <tbody>
+            <tr>
+              <td data-i18n="res.noi">Annual Net Operating Income (NOI)</td>
+              <td style="text-align:right;font-weight:700;" id="outNoi">$0</td>
+            </tr>
+            <tr>
+              <td data-i18n="res.downAmt">Cash Required (Down Payment)</td>
+              <td style="text-align:right;" id="outDownAmt">$0</td>
+            </tr>
+            <tr>
+              <td data-i18n="res.talBase">2026 TAL Base Guideline Increase (5.9%)</td>
+              <td style="text-align:right;color:var(--primary);font-weight:700;" id="outTalRent">$0/mo</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="margin-top:16px;padding:14px;border-radius:10px;background:#f0fdfa;border:1px solid #99f6e4;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span style="font-size:0.9rem;font-weight:600;color:#0f766e;">Need the Excel/CSV Deal Analyzer + Unit-by-Unit TAL Worksheet?</span>
+          <a class="av-btn" href="https://sabbath61.gumroad.com/l/lecltw" target="_blank" rel="noopener" style="text-decoration:none;font-size:0.85rem;">Get Pack ($14 CAD)</a>
+        </div>
+        <div class="av-ad-slot" data-i18n="shared.ad.placeholder">
+          Sponsored / Affiliate Slot (Active only with consent)
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

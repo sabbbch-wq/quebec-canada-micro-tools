@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <rect width="1200" height="900" fill="#0f172a"/>
+  <rect x="60" y="60" width="1080" height="780" rx="24" fill="#1e293b" stroke="#2dd4bf" stroke-width="3"/>
+  <text x="120" y="180" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#2dd4bf">QUEBEC &amp; CANADA ATS-PROOF PACK</text>
+  <text x="120" y="290" font-family="Segoe UI, Arial, sans-serif" font-size="68" font-weight="800" fill="#ffffff">5 EN/FR Resume &amp;</text>
+  <text x="120" y="375" font-family="Segoe UI, Arial, sans-serif" font-size="68" font-weight="800" fill="#ffffff">Cover Letter</text>
+  <text x="120" y="460" font-family="Segoe UI, Arial, sans-serif" font-size="56" font-weight="700" fill="#94a3b8">HTML-to-PDF Templates</text>
+  <text x="120" y="570" font-family="Segoe UI, Arial, sans-serif" font-size="30" fill="#e2e8f0">✓ Single-Column ATS-Safe • Zero Graphics Parsing Errors</text>
+  <text x="120" y="630" font-family="Segoe UI, Arial, sans-serif" font-size="30" fill="#e2e8f0">✓ Includes Tech, Corporate, Trades (CCQ) &amp; Bilingual Letter</text>
+</svg>

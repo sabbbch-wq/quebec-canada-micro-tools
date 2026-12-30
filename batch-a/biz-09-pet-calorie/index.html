@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dog & Cat Daily Calorie (RER/MER) & Portion Calculator</title>
+  <meta name="description" content="Free 2026 dog &amp; cat daily calorie (RER/MER) &amp; kibble portion calculator (calculateur calories chien chat Québec). Bilingual EN/FR, veterinary formula, Law 25 safe." />
+  <link rel="canonical" href="https://qc-micro-tools.pages.dev/batch-a/biz-09-pet-calorie/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Dog &amp; Cat Daily Calorie (RER/MER) &amp; Portion Calculator" />
+  <meta property="og:description" content="Free 2026 dog &amp; cat daily calorie (RER/MER) &amp; kibble portion calculator (calculateur calories chien chat Québec). Bilingual EN/FR, veterinary formula, Law 25 safe." />
+  <meta property="og:url" content="https://qc-micro-tools.pages.dev/batch-a/biz-09-pet-calorie/" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Dog & Cat Daily Calorie (RER/MER) & Portion Calculator","url":"https://qc-micro-tools.pages.dev/batch-a/biz-09-pet-calorie/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"}}</script>
+  <script src="../../shared/i18n.js"></script>
+  <script src="../../shared/ui.js"></script>
+</head>
+<body>
+  <main class="av-container">
+    <section class="av-hero">
+      <h1 data-i18n="title">Dog & Cat Daily Calorie (RER/MER) & Portion Calculator</h1>
+      <p data-i18n="subtitle">Veterinary RER = 70 × (weight kg)^0.75 formula with activity multiplier and daily cup/gram portions.</p>
+    </section>
+
+    <div class="av-grid">
+      <section class="av-card">
+        <h2 data-i18n="inputs.title">Pet & Food Details</h2>
+        <div class="av-row">
+          <div class="av-field">
+            <label for="species" data-i18n="field.species">Species</label>
+            <select id="species">
+              <option value="dog" data-i18n="opt.dog">Dog</option>
+              <option value="cat" data-i18n="opt.cat">Cat</option>
+            </select>
+          </div>
+          <div class="av-field">
+            <label for="unit" data-i18n="field.unit">Weight Unit</label>
+            <select id="unit">
+              <option value="kg">kg</option>
+              <option value="lbs">lbs</option>
+            </select>
+          </div>
+        </div>
+        <div class="av-row">
+          <div class="av-field">
+            <label for="weight" data-i18n="field.weight">Pet Weight</label>
+            <input id="weight" type="number" value="18" min="0.5" step="0.5" />
+          </div>
+          <div class="av-field">
+            <label for="factor" data-i18n="field.factor">Life Stage / Activity</label>
+            <select id="factor">
+              <option value="1.6" data-i18n="opt.neuteredDog">Neutered Adult Dog (1.6x)</option>
+              <option value="1.8" data-i18n="opt.intactDog">Intact Adult Dog (1.8x)</option>
+              <option value="2.5" data-i18n="opt.activeDog">Active / Working / Puppy (2.5x)</option>
+              <option value="1.0" data-i18n="opt.weightLoss">Weight Loss (1.0x)</option>
+              <option value="1.2" data-i18n="opt.neuteredCat">Neutered Adult Cat (1.2x)</option>
+              <option value="1.4" data-i18n="opt.intactCat">Intact Adult Cat (1.4x)</option>
+            </select>
+          </div>
+        </div>
+        <div class="av-row">
+          <div class="av-field">
+            <label for="kcalPerCup" data-i18n="field.kcalPerCup">Food Density (kcal / cup)</label>
+            <input id="kcalPerCup" type="number" value="380" min="50" step="10" />
+          </div>
+          <div class="av-field">
+            <label for="meals" data-i18n="field.meals">Meals / Day</label>
+            <input id="meals" type="number" value="2" min="1" max="6" />
+          </div>
+        </div>
+      </section>
+
+      <section class="av-card">
+        <h2 data-i18n="results.title">Daily Feeding Plan</h2>
+        <div class="av-stat-grid">
+          <div class="av-stat">
+            <div class="av-stat-label" data-i18n="res.mer">Daily Calories (MER)</div>
+            <div class="av-stat-value success" id="outMer">0 kcal</div>
+          </div>
+          <div class="av-stat">
+            <div class="av-stat-label" data-i18n="res.rer">Resting (RER)</div>
+            <div class="av-stat-value" id="outRer">0 kcal</div>
+          </div>
+          <div class="av-stat">
+            <div class="av-stat-label" data-i18n="res.cupsDay">Cups / Day</div>
+            <div class="av-stat-value" id="outCupsDay">0</div>
+          </div>
+          <div class="av-stat">
+            <div class="av-stat-label" data-i18n="res.cupsMeal">Cups / Meal</div>
+            <div class="av-stat-value" id="outCupsMeal">0</div>
+          </div>
+        </div>
+        <div class="av-ad-slot" data-i18n="shared.ad.placeholder">
+          Sponsored / Affiliate Slot (Active only with consent)
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

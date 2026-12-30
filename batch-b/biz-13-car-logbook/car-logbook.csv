@@ -1,0 +1,4 @@
+Date,Odometer (km),Category / Catégorie,Work Done / Travaux effectués,Parts Cost ($),Labor Cost ($),Total (=E+F),Anti-Rust / Winter Tire Notes
+2026-10-15,112400,Anti-Rust / Antirouille,Annual full-chassis oil treatment,0,145,=E2+F2,Krown/Metropolitain annual seal
+2026-11-20,113850,Winter Tires / Pneus d'hiver,Install winter tires (QC Mandate Dec 1 - Mar 15),0,75,=E3+F3,Tread depth 8/32 - Compliant
+2026-12-05,114200,Maintenance / Entretien,Synthetic oil 5W30 + OEM filter + brake fluid flush,68,90,=E4+F4,

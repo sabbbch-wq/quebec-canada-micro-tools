@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Side-Hustle Net Hourly Rate & Revenu Québec Break-Even</title>
+  <meta name="description" content="Free 2026 Quebec side-hustle net hourly rate &amp; Revenu Québec after-tax break-even calculator. Factor RRQ/QPP, unpaid admin hours &amp; fees (EN/FR, Law 25)." />
+  <link rel="canonical" href="https://qc-micro-tools.pages.dev/batch-a/biz-08-hustle-rate/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Side-Hustle Net Hourly Rate &amp; Revenu Québec Break-Even" />
+  <meta property="og:description" content="Free 2026 Quebec side-hustle net hourly rate &amp; Revenu Québec after-tax break-even calculator. Factor RRQ/QPP, unpaid admin hours &amp; fees (EN/FR, Law 25)." />
+  <meta property="og:url" content="https://qc-micro-tools.pages.dev/batch-a/biz-08-hustle-rate/" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Side-Hustle Net Hourly Rate & Revenu Québec Break-Even","url":"https://qc-micro-tools.pages.dev/batch-a/biz-08-hustle-rate/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"}}</script>
+  <script src="../../shared/i18n.js"></script>
+  <script src="../../shared/quebec-rules.js"></script>
+  <script src="../../shared/ui.js"></script>
+</head>
+<body>
+  <main class="av-container">
+    <section class="av-hero">
+      <h1 data-i18n="title">Side-Hustle Net Hourly Rate & Revenu Québec Break-Even</h1>
+      <p data-i18n="subtitle">Discover your true after-tax hourly rate including unpaid admin/prep hours and platform fees.</p>
+    </section>
+
+    <div class="av-grid">
+      <section class="av-card">
+        <h2 data-i18n="inputs.title">Side-Hustle Inputs</h2>
+        <div class="av-row">
+          <div class="av-field">
+            <label for="grossRev" data-i18n="field.grossRev">Gross Monthly Revenue ($ CAD)</label>
+            <input id="grossRev" type="number" value="1800" min="0" step="50" />
+          </div>
+          <div class="av-field">
+            <label for="expenses" data-i18n="field.expenses">Platform Fees & Supplies ($)</label>
+            <input id="expenses" type="number" value="250" min="0" step="25" />
+          </div>
+        </div>
+        <div class="av-row">
+          <div class="av-field">
+            <label for="billHours" data-i18n="field.billHours">Billable / Delivery Hours</label>
+            <input id="billHours" type="number" value="30" min="0" step="1" />
+          </div>
+          <div class="av-field">
+            <label for="adminHours" data-i18n="field.adminHours">Unpaid Admin / Marketing Hours</label>
+            <input id="adminHours" type="number" value="12" min="0" step="1" />
+          </div>
+        </div>
+        <div class="av-row">
+          <div class="av-field">
+            <label for="taxRate" data-i18n="field.taxRate">Marginal Tax + QPP/RRQ (%)</label>
+            <input id="taxRate" type="number" value="30" min="0" max="60" step="1" />
+          </div>
+          <div class="av-field">
+            <label for="targetHr" data-i18n="field.targetHr">Target Net Hourly ($/hr)</label>
+            <input id="targetHr" type="number" value="35" min="1" step="1" />
+          </div>
+        </div>
+      </section>
+
+      <section class="av-card">
+        <h2 data-i18n="results.title">True Hourly Reality</h2>
+        <div class="av-stat-grid">
+          <div class="av-stat">
+            <div class="av-stat-label" data-i18n="res.netHr">True Net Hourly</div>
+            <div class="av-stat-value" id="outNetHr">$0/hr</div>
+          </div>
+          <div class="av-stat">
+            <div class="av-stat-label" data-i18n="res.netProfit">After-Tax Profit</div>
+            <div class="av-stat-value success" id="outNetProfit">$0</div>
+          </div>
+          <div class="av-stat">
+            <div class="av-stat-label" data-i18n="res.totalHrs">Total Hours Worked</div>
+            <div class="av-stat-value" id="outTotalHrs">0h</div>
+          </div>
+          <div class="av-stat">
+            <div class="av-stat-label" data-i18n="res.breakEvenRev">Revenue Needed for Target</div>
+            <div class="av-stat-value" id="outTargetRev">$0</div>
+          </div>
+        </div>
+        <div style="margin-top:16px;padding:14px;border-radius:10px;background:#f0fdfa;border:1px solid #99f6e4;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span style="font-size:0.9rem;font-weight:600;color:#0f766e;">Scale your freelance &amp; SMB ops (Law 25/Bill 96 SOPs + B2B Outreach Sequences):</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="av-btn" href="https://sabbath61.gumroad.com/l/vmfjlb" target="_blank" rel="noopener" style="text-decoration:none;font-size:0.85rem;">SMB SOPs Pack ($15 CAD)</a>
+            <a class="av-btn av-btn-outline" href="https://sabbath61.gumroad.com/l/uuieg" target="_blank" rel="noopener" style="text-decoration:none;font-size:0.85rem;">B2B Outreach ($12 CAD)</a>
+          </div>
+        </div>
+        <div class="av-ad-slot" data-i18n="shared.ad.placeholder">
+          Sponsored / Affiliate Slot (Active only with consent)
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+Incident ID,Date Discovered,Date Occurred,Type of Personal Info Involved,Number of Individuals Affected,Risk of Serious Injury (Low/High),CAI Notified? (Yes/No),Individuals Notified? (Yes/No),Containment & Mitigation Actions,Privacy Officer Sign-Off
+INC-2026-001,2026-01-10,2026-01-09,Email address only,1,Low,No,Yes,Deleted misdirected email & confirmed recipient deletion,Privacy Officer

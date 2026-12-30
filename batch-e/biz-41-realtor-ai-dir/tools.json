@@ -1,0 +1,6 @@
+[
+  { "name": "Centris Copy Assistant", "cat": "Listing Copy", "price": "Free / $0", "featured": true, "desc": "EN/FR Centris & DuProprio property description generator." },
+  { "name": "Virtual Stage Local", "cat": "Staging", "price": "Freemium", "featured": false, "desc": "Fast room decluttering & virtual furniture previews." },
+  { "name": "Plex Deal Analyzer", "cat": "Investment", "price": "$0 Web Tool", "featured": true, "desc": "Quebec Duplex/Triplex cash-flow & 2026 TAL rent calculator." },
+  { "name": "FollowUp SMS Bot", "cat": "CRM", "price": "$19/mo", "featured": false, "desc": "Automated open-house SMS follow-up templates." }
+]

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EN/FR SVG Badge & Single-File Law 25 Bio-Link Generator</title>
+  <meta name="description" content="Free 2026 single-file Quebec Law 25 bio-link HTML generator (générateur page bio-link Loi 25 sans traceurs). Bilingual EN/FR, zero cookies, 100% local." />
+  <link rel="canonical" href="https://qc-micro-tools.pages.dev/batch-e/biz-49-qr-biolink/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="EN/FR SVG Badge &amp; Single-File Law 25 Bio-Link Generator" />
+  <meta property="og:description" content="Free 2026 single-file Quebec Law 25 bio-link HTML generator (générateur page bio-link Loi 25 sans traceurs). Bilingual EN/FR, zero cookies, 100% local." />
+  <meta property="og:url" content="https://qc-micro-tools.pages.dev/batch-e/biz-49-qr-biolink/" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"EN/FR SVG Badge & Single-File Law 25 Bio-Link Generator","url":"https://qc-micro-tools.pages.dev/batch-e/biz-49-qr-biolink/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"}}</script>
+  <script src="../../shared/i18n.js"></script>
+  <script src="../../shared/ui.js"></script>
+</head>
+<body>
+  <main class="av-container">
+    <section class="av-hero">
+      <h1 data-i18n="title">Single-File Law 25 Bio-Link & SVG Badge Generator</h1>
+      <p data-i18n="subtitle">Generate a self-contained, zero-tracker, Law 25-compliant HTML bio-link page + downloadable SVG card.</p>
+    </section>
+    <div class="av-grid">
+      <section class="av-card">
+        <div class="av-field"><label for="bioName" data-i18n="f.name">Your Name / Brand</label><input id="bioName" type="text" value="Atelier Québec" /></div>
+        <div class="av-field"><label for="bioUrl1" data-i18n="f.u1">Link 1 (Label | URL)</label><input id="bioUrl1" type="text" value="Website | https://example.com" /></div>
+        <div class="av-field"><label for="bioUrl2" data-i18n="f.u2">Link 2 (Label | URL)</label><input id="bioUrl2" type="text" value="Book a Call | https://cal.com" /></div>
+        <button class="av-btn" type="button" onclick="downloadHtml()" data-i18n="btn">Download bio.html</button>
+      </section>
+      <section class="av-card">
+        <h2 data-i18n="prev">Live Preview</h2>
+        <div id="previewBox" style="border:1px solid var(--border);border-radius:12px;padding:20px;text-align:center;background:var(--surface-2);"></div>
+        <div class="av-ad-slot" data-i18n="shared.ad.placeholder">Sponsored / Affiliate Slot (Active only with consent)</div>
+      </section>
+    </div>
+  </main>
+  <script>
+    AV_I18N.registerTranslations({
+      en: { title: 'Single-File Law 25 Bio-Link & SVG Badge Generator', subtitle: 'Generate a self-contained, zero-tracker, Law 25-compliant HTML bio-link page.', 'f.name': 'Your Name / Brand', 'f.u1': 'Link 1 (Label | URL)', 'f.u2': 'Link 2 (Label | URL)', btn: 'Download bio.html', prev: 'Live Preview' },
+      fr: { title: 'Générateur de page Bio-Link Loi 25 (fichier unique)', subtitle: 'Créez une page Bio-Link HTML autonome, sans traceurs et conforme à la Loi 25.', 'f.name': 'Votre nom / marque', 'f.u1': 'Lien 1 (Libellé | URL)', 'f.u2': 'Lien 2 (Libellé | URL)', btn: 'Télécharger bio.html', prev: 'Aperçu' }
+    });
+    AV_UI.initShell();
+    function buildBioHtml() {
+      const name = document.getElementById('bioName').value || 'Brand';
+      const [l1, u1] = (document.getElementById('bioUrl1').value || 'Link 1|#').split('|').map((s) => s.trim());
+      const [l2, u2] = (document.getElementById('bioUrl2').value || 'Link 2|#').split('|').map((s) => s.trim());
+      return `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${name}</title><style>body{font-family:sans-serif;max-width:440px;margin:40px auto;padding:16px;text-align:center;background:#0f172a;color:#fff;}a{display:block;background:#0f766e;color:#fff;padding:14px;border-radius:10px;margin:12px 0;text-decoration:none;font-weight:700;}</style></head><body><h1>${name}</h1><a href="${u1 || '#'}">${l1}</a><a href="${u2 || '#'}">${l2}</a><p style="font-size:12px;opacity:.7;">Zero Trackers • Law 25 Compliant</p></body></html>`;
+    }
+    function render() {
+      const name = document.getElementById('bioName').value || 'Brand';
+      const [l1] = (document.getElementById('bioUrl1').value || '').split('|');
+      const [l2] = (document.getElementById('bioUrl2').value || '').split('|');
+      document.getElementById('previewBox').innerHTML = `<h3>${name}</h3><div class="av-btn" style="margin:8px 0;">${l1}</div><div class="av-btn">${l2}</div>`;
+    }
+    window.downloadHtml = function () {
+      const blob = new Blob([buildBioHtml()], { type: 'text/html' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'bio.html';
+      a.click();
+    };
+    ['bioName', 'bioUrl1', 'bioUrl2'].forEach((id) => document.getElementById(id).addEventListener('input', render));
+    render();
+  </script>
+</body>
+</html>

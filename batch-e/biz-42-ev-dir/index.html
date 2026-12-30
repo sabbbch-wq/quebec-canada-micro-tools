@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quebec EV Charger & Hybrid Repair Directory</title>
+  <meta name="description" content="2026 Quebec EV charger installer &amp; hybrid garage directory (borne de recharge Québec &amp; Circuit Électrique partners). Bilingual EN/FR across Montreal, Laval &amp; QC." />
+  <link rel="canonical" href="https://qc-micro-tools.pages.dev/batch-e/biz-42-ev-dir/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Quebec EV Charger &amp; Hybrid Repair Directory" />
+  <meta property="og:description" content="2026 Quebec EV charger installer &amp; hybrid garage directory (borne de recharge Québec &amp; Circuit Électrique partners). Bilingual EN/FR across Montreal, Laval &amp; QC." />
+  <meta property="og:url" content="https://qc-micro-tools.pages.dev/batch-e/biz-42-ev-dir/" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Quebec EV Charger & Hybrid Repair Directory","url":"https://qc-micro-tools.pages.dev/batch-e/biz-42-ev-dir/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"}}</script>
+  <script src="../../shared/i18n.js"></script>
+  <script src="../../shared/ui.js"></script>
+</head>
+<body>
+  <main class="av-container">
+    <section class="av-hero">
+      <h1 data-i18n="title">Quebec EV Charger & Hybrid Repair Directory</h1>
+      <p data-i18n="subtitle">Find Circuit Électrique partners, 240V home charger installers & independent EV/hybrid garages across Quebec.</p>
+    </section>
+    <section class="av-card">
+      <div class="av-field"><input id="q" type="text" placeholder="Filter by city or service..." data-i18n-placeholder="ph" /></div>
+      <div id="shopList"></div>
+      <div class="av-ad-slot" data-i18n="shared.ad.placeholder">Sponsored / Affiliate Slot (Active only with consent)</div>
+    </section>
+  </main>
+  <script>
+    AV_I18N.registerTranslations({
+      en: { title: 'Quebec EV Charger & Hybrid Repair Directory', subtitle: 'Find Circuit Électrique partners, 240V charger installers & EV/hybrid garages across Quebec.', ph: 'Filter by city (Montreal, Laval, Quebec City)...' },
+      fr: { title: 'Répertoire VÉ, bornes et garages hybrides (Québec)', subtitle: 'Trouvez des partenaires Circuit Électrique, installateurs 240V et garages VÉ/hybrides au Québec.', ph: 'Filtrer par ville (Montréal, Laval, Québec)...' }
+    });
+    AV_UI.initShell();
+    let shops = [{ name: 'Garage Électro-Plus Montréal', city: 'Montreal', service: 'EV & Hybrid Battery', circuit: 'Circuit Électrique Partner' }];
+    function render() {
+      const q = (document.getElementById('q').value || '').toLowerCase();
+      document.getElementById('shopList').innerHTML = shops.filter((s) => (s.name + s.city + s.service).toLowerCase().includes(q)).map((s) =>
+        `<div style="padding:12px 0;border-bottom:1px solid var(--border);"><strong>${s.name}</strong> (${s.city})<div style="font-size:0.86rem;color:var(--muted);">${s.service} • ${s.circuit}</div></div>`
+      ).join('');
+    }
+    fetch('shops.json').then((r) => (r.ok ? r.json() : shops)).then((d) => { if (Array.isArray(d)) shops = d; render(); }).catch(render);
+    document.getElementById('q').addEventListener('input', render);
+    render();
+  </script>
+</body>
+</html>

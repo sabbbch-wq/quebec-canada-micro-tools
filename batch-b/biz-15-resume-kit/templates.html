@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>5 EN/FR Quebec & Canadian ATS-Proof Resume Templates</title>
+  <style>
+    @page { size: letter; margin: 0.55in; }
+    body { font-family: "Segoe UI", Arial, sans-serif; color: #111827; max-width: 820px; margin: 20px auto; padding: 16px; background: #f8fafc; }
+    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .toolbar button { padding: 8px 12px; border: 1px solid #cbd5e1; background: #fff; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    .toolbar button.active { background: #0f766e; color: #fff; border-color: #0f766e; }
+    .sheet { background: #fff; padding: 36px; border: 1px solid #e2e8f0; border-radius: 8px; }
+    .tpl { display: none; }
+    .tpl.active { display: block; }
+    h1 { margin: 0 0 4px; font-size: 1.6rem; }
+    h2 { font-size: 1.05rem; border-bottom: 1.5px solid #0f766e; padding-bottom: 3px; margin: 16px 0 8px; text-transform: uppercase; letter-spacing: 0.04em; color: #0f766e; }
+    .sub { color: #475569; font-size: 0.9rem; margin-bottom: 14px; }
+    ul { margin: 6px 0 10px 18px; padding: 0; }
+    li { margin-bottom: 4px; font-size: 0.93rem; }
+    @media print { .toolbar { display: none; } body { background: #fff; margin: 0; padding: 0; } .sheet { border: none; padding: 0; } }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button class="active" onclick="showTpl(0, this)">1. Modern Bilingual (EN)</button>
+    <button onclick="showTpl(1, this)">2. CV Québécois Classique (FR)</button>
+    <button onclick="showTpl(2, this)">3. Tech &amp; Data ATS (EN)</button>
+    <button onclick="showTpl(3, this)">4. Trades / Métiers (FR)</button>
+    <button onclick="showTpl(4, this)">5. Cover Letter / Lettre (EN/FR)</button>
+    <button onclick="window.print()" style="margin-left:auto;background:#0284c7;color:#fff;border-color:#0284c7;">Print / Save PDF</button>
+  </div>
+
+  <div class="sheet">
+    <div class="tpl active">
+      <h1>Alex Tremblay</h1>
+      <div class="sub">Montreal, QC • (514) 555-0199 • alex.tremblay@email.com • Bilingual (EN/FR)</div>
+      <h2>Professional Summary</h2>
+      <p>Results-driven Operations &amp; Project Coordinator with 5+ years optimizing workflows, reducing vendor costs by 18%, and leading bilingual cross-functional teams across Quebec.</p>
+      <h2>Experience</h2>
+      <strong>Operations Coordinator — Groupe Nordik (2022–Present)</strong>
+      <ul>
+        <li>Standardized 12 SOPs across 3 Quebec branches, cutting onboarding time by 30%.</li>
+        <li>Managed $450k annual supplier budget and negotiated 12% savings on logistics.</li>
+      </ul>
+      <h2>Education &amp; Certifications</h2>
+      <p>B.Com., HEC Montréal • PMP Certified • French (Native), English (Fluent)</p>
+    </div>
+
+    <div class="tpl">
+      <h1>Alex Tremblay</h1>
+      <div class="sub">Montréal, QC • (514) 555-0199 • alex.tremblay@courriel.ca • Bilingue (FR/EN)</div>
+      <h2>Profil professionnel</h2>
+      <p>Coordonnateur des opérations rigoureux avec plus de 5 ans d’expérience en gestion de projets, optimisation des coûts (-18 %) et direction d’équipes bilingues au Québec.</p>
+      <h2>Expérience professionnelle</h2>
+      <strong>Coordonnateur des opérations — Groupe Nordik (2022–Aujourd’hui)</strong>
+      <ul>
+        <li>Standardisation de 12 procédures (SOP) dans 3 succursales, réduisant le temps d’intégration de 30 %.</li>
+        <li>Gestion d’un budget annuel de 450 000 $ et négociation d’économies de 12 % avec les fournisseurs.</li>
+      </ul>
+      <h2>Formation et compétences</h2>
+      <p>B.A.A., HEC Montréal • Certification PMP • Français (langue maternelle), Anglais (courant)</p>
+    </div>
+
+    <div class="tpl">
+      <h1>Alex Tremblay — Full-Stack Developer</h1>
+      <div class="sub">Remote / Quebec City, QC • github.com/alextremblay • TypeScript, Node.js, SQL, Python</div>
+      <h2>Technical Skills</h2>
+      <p><strong>Languages:</strong> TypeScript, JavaScript, Python, SQL • <strong>Cloud:</strong> Vercel, Cloudflare Workers, PostgreSQL</p>
+      <h2>Selected Impact</h2>
+      <ul>
+        <li>Built client-side billing &amp; tax estimator serving 8,000+ monthly Canadian users with $0 server overhead.</li>
+        <li>Reduced API p95 latency from 420ms to 85ms via edge caching and query indexing.</li>
+      </ul>
+    </div>
+
+    <div class="tpl">
+      <h1>Marc-Antoine Gagnon — Électricien Compagnon (CCQ)</h1>
+      <div class="sub">Laval, QC • (450) 555-0142 • Carte de compétence CCQ valide • Permis classe 5</div>
+      <h2>Compétences clés</h2>
+      <ul>
+        <li>Installation de bornes de recharge VÉ (240V), panneaux 200A/400A et dépannage commercial.</li>
+        <li>Lecture de plans électriques, respect strict du Code de construction du Québec et normes CNESST.</li>
+      </ul>
+      <h2>Expérience</h2>
+      <strong>Électricien compagnon — Électro-Plus Inc. (2020–Présent)</strong>
+      <ul>
+        <li>Réalisation de 120+ chantiers résidentiels et multilogements (duplex/triplex) sans retard.</li>
+      </ul>
+    </div>
+
+    <div class="tpl">
+      <h1>Cover Letter / Lettre de présentation</h1>
+      <div class="sub">Montreal, QC • 2026-01-15</div>
+      <p><strong>Hiring Manager / Responsable du recrutement,</strong></p>
+      <p>I am writing to express my strong interest in the [Job Title] position at [Company]. With 5+ years of bilingual experience delivering measurable operational results in Quebec, I am confident I can contribute immediately to your team.</p>
+      <p><em>(Version française)</em> C’est avec grand intérêt que je soumets ma candidature au poste de [Titre du poste] chez [Entreprise]. Fort de plus de 5 ans d’expérience bilingue au Québec, je suis prêt à générer des résultats concrets dès le premier jour.</p>
+      <p>Sincerely / Cordialement,<br/><strong>Alex Tremblay</strong></p>
+    </div>
+  </div>
+
+  <script>
+    function showTpl(idx, btn) {
+      document.querySelectorAll('.tpl').forEach((el, i) => el.classList.toggle('active', i === idx));
+      document.querySelectorAll('.toolbar button').forEach((b) => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>

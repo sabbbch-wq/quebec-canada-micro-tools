@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wedding & Event Drink / Catering Quantity Calculator</title>
+  <meta name="description" content="Free 2026 Quebec wedding &amp; event drink, SAQ wine &amp; catering calculator (traiteur mariage Québec + 14,975 % TPS/TVQ). Bilingual EN/FR, 100% client-side." />
+  <link rel="canonical" href="https://qc-micro-tools.pages.dev/batch-a/biz-10-event-calc/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Wedding &amp; Event Drink / Catering Quantity Calculator" />
+  <meta property="og:description" content="Free 2026 Quebec wedding &amp; event drink, SAQ wine &amp; catering calculator (traiteur mariage Québec + 14,975 % TPS/TVQ). Bilingual EN/FR, 100% client-side." />
+  <meta property="og:url" content="https://qc-micro-tools.pages.dev/batch-a/biz-10-event-calc/" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Wedding & Event Drink / Catering Quantity Calculator","url":"https://qc-micro-tools.pages.dev/batch-a/biz-10-event-calc/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"}}</script>
+  <script src="../../shared/i18n.js"></script>
+  <script src="../../shared/quebec-rules.js"></script>
+  <script src="../../shared/ui.js"></script>
+</head>
+<body>
+  <main class="av-container">
+    <section class="av-hero">
+      <h1 data-i18n="title">Wedding & Event Drink / Catering Quantity Calculator</h1>
+      <p data-i18n="subtitle">Estimate SAQ wine bottles, beer cans, non-alcoholic drinks, ice, and catering portions with 14.975% QC tax.</p>
+    </section>
+
+    <div class="av-grid">
+      <section class="av-card">
+        <h2 data-i18n="inputs.title">Event Parameters</h2>
+        <div class="av-row">
+          <div class="av-field">
+            <label for="guests" data-i18n="field.guests">Total Guests</label>
+            <input id="guests" type="number" value="100" min="1" step="5" />
+          </div>
+          <div class="av-field">
+            <label for="hours" data-i18n="field.hours">Event Duration (Hours)</label>
+            <input id="hours" type="number" value="5" min="1" max="12" />
+          </div>
+        </div>
+        <div class="av-row">
+          <div class="av-field">
+            <label for="drinkersPct" data-i18n="field.drinkersPct">Alcohol Drinkers (%)</label>
+            <input id="drinkersPct" type="number" value="75" min="0" max="100" step="5" />
+          </div>
+          <div class="av-field">
+            <label for="wineSharePct" data-i18n="field.wineSharePct">Wine vs. Beer/Cocktails (% Wine)</label>
+            <input id="wineSharePct" type="number" value="60" min="0" max="100" step="5" />
+          </div>
+        </div>
+        <div class="av-row">
+          <div class="av-field">
+            <label for="cateringPerHead" data-i18n="field.cateringPerHead">Catering Cost / Guest ($ Pre-Tax)</label>
+            <input id="cateringPerHead" type="number" value="65" min="0" step="5" />
+          </div>
+          <div class="av-field">
+            <label for="appsPerHr" data-i18n="field.appsPerHr">Cocktail Appetizer Pieces / Guest / Hr</label>
+            <input id="appsPerHr" type="number" value="3" min="0" step="1" />
+          </div>
+        </div>
+      </section>
+
+      <section class="av-card">
+        <h2 data-i18n="results.title">Shopping & Catering Quantities</h2>
+        <div class="av-stat-grid">
+          <div class="av-stat">
+            <div class="av-stat-label" data-i18n="res.wineBottles">Wine Bottles (750ml)</div>
+            <div class="av-stat-value" id="outWine">0</div>
+          </div>
+          <div class="av-stat">
+            <div class="av-stat-label" data-i18n="res.beerCans">Beer / Cider Cans</div>
+            <div class="av-stat-value" id="outBeer">0</div>
+          </div>
+          <div class="av-stat">
+            <div class="av-stat-label" data-i18n="res.nonAlc">Non-Alc Drinks (355ml)</div>
+            <div class="av-stat-value" id="outNonAlc">0</div>
+          </div>
+          <div class="av-stat">
+            <div class="av-stat-label" data-i18n="res.iceKg">Ice Needed (kg)</div>
+            <div class="av-stat-value" id="outIce">0 kg</div>
+          </div>
+        </div>
+        <table class="av-table">
+          <tbody>
+            <tr>
+              <td data-i18n="res.appPieces">Appetizer Pieces (1st Hour + 10% buffer)</td>
+              <td style="text-align:right;font-weight:700;" id="outApps">0</td>
+            </tr>
+            <tr>
+              <td data-i18n="res.mainPortions">Main Course Portions (+5% buffer)</td>
+              <td style="text-align:right;font-weight:700;" id="outMains">0</td>
+            </tr>
+            <tr>
+              <td data-i18n="res.cateringTotal">Est. Catering Total (incl. 14.975% QC Tax)</td>
+              <td style="text-align:right;font-weight:700;color:var(--primary);" id="outCatering">$0</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="av-ad-slot" data-i18n="shared.ad.placeholder">
+          Sponsored / Affiliate Slot (Active only with consent)
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

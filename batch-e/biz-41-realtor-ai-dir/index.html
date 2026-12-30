@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Real Estate AI Tools Directory (EN/FR)</title>
+  <meta name="description" content="2026 Quebec real estate AI tools directory for Centris &amp; DuProprio brokers (outils IA courtier immobilier Québec EN/FR). Law 25 compliant, searchable." />
+  <link rel="canonical" href="https://qc-micro-tools.pages.dev/batch-e/biz-41-realtor-ai-dir/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Real Estate AI Tools Directory (EN/FR)" />
+  <meta property="og:description" content="2026 Quebec real estate AI tools directory for Centris &amp; DuProprio brokers (outils IA courtier immobilier Québec EN/FR). Law 25 compliant, searchable." />
+  <meta property="og:url" content="https://qc-micro-tools.pages.dev/batch-e/biz-41-realtor-ai-dir/" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Real Estate AI Tools Directory (EN/FR)","url":"https://qc-micro-tools.pages.dev/batch-e/biz-41-realtor-ai-dir/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"}}</script>
+  <script src="../../shared/i18n.js"></script>
+  <script src="../../shared/ui.js"></script>
+</head>
+<body>
+  <main class="av-container">
+    <section class="av-hero">
+      <h1 data-i18n="title">Real Estate AI Tools Directory (EN/FR)</h1>
+      <p data-i18n="subtitle">Searchable directory of 40+ AI & automation tools for Centris/DuProprio agents. Feature your tool for $29.</p>
+    </section>
+    <section class="av-card">
+      <div class="av-row">
+        <div class="av-field"><input id="q" type="text" placeholder="Search tools..." data-i18n-placeholder="ph" /></div>
+        <div style="display:flex;align-items:center;padding-bottom:14px;"><a class="av-btn" href="https://www.fiverr.com/nordstudioqc" target="_blank" rel="noopener" style="text-decoration:none;" data-i18n="cta">Feature Tool ($29)</a></div>
+      </div>
+      <div id="dirList"></div>
+      <div style="margin-top:16px;padding:14px;border-radius:10px;background:#f0fdfa;border:1px solid #99f6e4;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span style="font-size:0.9rem;font-weight:600;color:#0f766e;">Centris &amp; DuProprio brokers: copy-paste 100 bilingual EN/FR Real Estate AI Prompts:</span>
+        <a class="av-btn" href="https://sabbath61.gumroad.com/l/lreymg" target="_blank" rel="noopener" style="text-decoration:none;font-size:0.85rem;">Get Prompts ($11 CAD)</a>
+      </div>
+      <div id="sponsor" class="av-ad-slot" data-i18n="shared.ad.placeholder">Sponsored / Affiliate Slot (Active only with consent)</div>
+    </section>
+  </main>
+  <script>
+    AV_I18N.registerTranslations({
+      en: { title: 'Real Estate AI Tools Directory (EN/FR)', subtitle: 'Searchable directory of AI & automation tools for Centris/DuProprio agents. Feature your tool for $29.', ph: 'Search tools or categories...', cta: 'Feature Tool ($29)' },
+      fr: { title: 'Répertoire d’outils IA immobilier (FR/EN)', subtitle: 'Répertoire d’outils IA pour courtiers Centris/DuProprio. Affichez votre outil pour 29 $.', ph: 'Chercher un outil ou catégorie...', cta: 'Afficher votre outil (29 $)' }
+    });
+    AV_UI.initShell();
+    let items = [{ name: 'Centris Copy Assistant', cat: 'Listing Copy', price: 'Free', featured: true, desc: 'EN/FR listing descriptions.' }];
+    function render() {
+      const q = (document.getElementById('q').value || '').toLowerCase();
+      document.getElementById('dirList').innerHTML = items.filter((x) => (x.name + x.cat + x.desc).toLowerCase().includes(q)).map((x) =>
+        `<div style="padding:12px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:12px;">
+          <div><strong>${x.name}</strong> ${x.featured ? '<span style="background:#ccfbf1;color:#0f766e;font-size:0.75rem;padding:2px 6px;border-radius:6px;font-weight:700;">FEATURED</span>' : ''}<div style="font-size:0.86rem;color:var(--muted);">${x.cat} — ${x.desc}</div></div>
+          <div style="font-weight:700;color:var(--primary);white-space:nowrap;">${x.price}</div>
+        </div>`
+      ).join('');
+    }
+    fetch('tools.json').then((r) => (r.ok ? r.json() : items)).then((d) => { if (Array.isArray(d)) items = d; render(); }).catch(render);
+    document.getElementById('q').addEventListener('input', render);
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EN/FR Brand, Domain Name & Tagline Generator</title>
+  <meta name="description" content="Free 2026 bilingual EN/FR brand, .ca domain &amp; slogan generator for Quebec startups (générateur nom entreprise domaine .ca Québec). 100% client-side." />
+  <link rel="canonical" href="https://qc-micro-tools.pages.dev/batch-e/biz-50-name-gen/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="EN/FR Brand, Domain Name &amp; Tagline Generator" />
+  <meta property="og:description" content="Free 2026 bilingual EN/FR brand, .ca domain &amp; slogan generator for Quebec startups (générateur nom entreprise domaine .ca Québec). 100% client-side." />
+  <meta property="og:url" content="https://qc-micro-tools.pages.dev/batch-e/biz-50-name-gen/" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"EN/FR Brand, Domain Name & Tagline Generator","url":"https://qc-micro-tools.pages.dev/batch-e/biz-50-name-gen/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"}}</script>
+  <script src="../../shared/i18n.js"></script>
+  <script src="../../shared/ui.js"></script>
+</head>
+<body>
+  <main class="av-container">
+    <section class="av-hero">
+      <h1 data-i18n="title">EN/FR Brand, Domain & Tagline Generator</h1>
+      <p data-i18n="subtitle">Generate bilingual brand names, .ca/.com domain ideas, and taglines 100% locally.</p>
+    </section>
+    <section class="av-card">
+      <div class="av-row">
+        <div class="av-field"><label for="kw" data-i18n="f.kw">Seed Keyword</label><input id="kw" type="text" value="Nord" /></div>
+        <div class="av-field"><label for="niche" data-i18n="f.niche">Industry / Niche</label><input id="niche" type="text" value="Solar" /></div>
+      </div>
+      <button class="av-btn" type="button" onclick="gen()" data-i18n="btn">Generate 8 Ideas</button>
+      <div id="ideas" style="margin-top:16px;"></div>
+      <div class="av-ad-slot" data-i18n="shared.ad.placeholder">Sponsored / Affiliate Slot (Registrar Affiliate Links)</div>
+    </section>
+  </main>
+  <script>
+    AV_I18N.registerTranslations({
+      en: { title: 'EN/FR Brand, Domain & Tagline Generator', subtitle: 'Generate bilingual brand names, .ca/.com domain ideas, and taglines 100% locally.', 'f.kw': 'Seed Keyword', 'f.niche': 'Industry / Niche', btn: 'Generate 8 Ideas' },
+      fr: { title: 'Générateur de noms, domaines et slogans (FR/EN)', subtitle: 'Créez des noms de marque bilingues, domaines .ca/.com et slogans 100 % localement.', 'f.kw': 'Mot-clé principal', 'f.niche': 'Secteur / Niche', btn: 'Générer 8 idées' }
+    });
+    AV_UI.initShell();
+    const suffixes = ['Lab', 'Pro', 'Plus', 'Hub', 'Direct', 'Studio', 'Québec', 'Works'];
+    window.gen = function () {
+      const kw = (document.getElementById('kw').value || 'Apex').trim();
+      const niche = (document.getElementById('niche').value || 'Tools').trim();
+      document.getElementById('ideas').innerHTML = suffixes.map((s) => {
+        const brand = `${kw}${s}`;
+        const dom = `${brand.toLowerCase().replace(/[^a-z0-9]/g, '')}.ca`;
+        return `<div style="padding:10px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+          <div><strong>${brand}</strong> <span style="color:var(--muted);font-size:0.86rem;">(${dom})</span><div style="font-size:0.84rem;color:var(--muted);">${niche} made simple — ${brand}</div></div>
+          <a class="av-btn av-btn-outline" href="https://www.namecheap.com/domains/registration/results/?domain=${dom}" target="_blank" rel="noopener" style="text-decoration:none;font-size:0.8rem;">Check .CA</a>
+        </div>`;
+      }).join('');
+    };
+    gen();
+  </script>
+</body>
+</html>

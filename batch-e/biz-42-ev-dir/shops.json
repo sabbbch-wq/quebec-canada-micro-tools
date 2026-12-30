@@ -1,0 +1,5 @@
+[
+  { "name": "Garage Électro-Plus Montréal", "city": "Montreal", "service": "EV & Hybrid Battery / Charger Install", "circuit": "Circuit Électrique Partner", "featured": true },
+  { "name": "Atelier Volt Québec", "city": "Quebec City", "service": "Hybrid Brake & Thermal Pump Repair", "circuit": "Level 2 / L3 Nearby", "featured": false },
+  { "name": "Borne & Auto Laval", "city": "Laval", "service": "240V Home Charger + Anti-Rust EV", "circuit": "Circuit Électrique Partner", "featured": true }
+]

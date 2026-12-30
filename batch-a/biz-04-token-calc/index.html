@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Prompt Token Counter & Multi-LLM API Cost Estimator</title>
+  <meta name="description" content="Free 2026 AI prompt token counter &amp; multi-LLM API cost calculator (GPT, Claude, Gemini). Client-side bilingual EN/FR tool built for Quebec &amp; Law 25 privacy." />
+  <link rel="canonical" href="https://qc-micro-tools.pages.dev/batch-a/biz-04-token-calc/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="AI Prompt Token Counter &amp; Multi-LLM API Cost Estimator" />
+  <meta property="og:description" content="Free 2026 AI prompt token counter &amp; multi-LLM API cost calculator (GPT, Claude, Gemini). Client-side bilingual EN/FR tool built for Quebec &amp; Law 25 privacy." />
+  <meta property="og:url" content="https://qc-micro-tools.pages.dev/batch-a/biz-04-token-calc/" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"AI Prompt Token Counter & Multi-LLM API Cost Estimator","url":"https://qc-micro-tools.pages.dev/batch-a/biz-04-token-calc/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"}}</script>
+  <script src="../../shared/i18n.js"></script>
+  <script src="../../shared/ui.js"></script>
+</head>
+<body>
+  <main class="av-container">
+    <section class="av-hero">
+      <h1 data-i18n="title">AI Prompt Token Counter & Multi-LLM Cost Estimator</h1>
+      <p data-i18n="subtitle">100% client-side token estimator and monthly API cost comparison across 8 major LLMs (USD).</p>
+    </section>
+
+    <div class="av-grid">
+      <section class="av-card">
+        <h2 data-i18n="inputs.title">Prompt & Volume</h2>
+        <div class="av-field">
+          <label for="promptText" data-i18n="field.prompt">Paste Your System / User Prompt</label>
+          <textarea id="promptText" rows="7" placeholder="Paste prompt here...">Summarize this customer support ticket into 3 bullet points, extract the order ID, and classify urgency as low, medium, or high.</textarea>
+        </div>
+        <div class="av-row">
+          <div class="av-field">
+            <label for="outTokens" data-i18n="field.outTokens">Expected Output Tokens</label>
+            <input id="outTokens" type="number" value="350" min="0" step="50" />
+          </div>
+          <div class="av-field">
+            <label for="reqPerDay" data-i18n="field.reqPerDay">Requests / Day</label>
+            <input id="reqPerDay" type="number" value="200" min="1" step="10" />
+          </div>
+        </div>
+        <div class="av-stat-grid">
+          <div class="av-stat">
+            <div class="av-stat-label" data-i18n="res.chars">Characters</div>
+            <div class="av-stat-value" id="outChars">0</div>
+          </div>
+          <div class="av-stat">
+            <div class="av-stat-label" data-i18n="res.words">Words</div>
+            <div class="av-stat-value" id="outWords">0</div>
+          </div>
+          <div class="av-stat">
+            <div class="av-stat-label" data-i18n="res.tokens">Est. Input Tokens</div>
+            <div class="av-stat-value success" id="outInTokens">0</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="av-card">
+        <h2 data-i18n="results.title">30-Day Cost Comparison (USD)</h2>
+        <table class="av-table">
+          <thead>
+            <tr>
+              <th data-i18n="col.model">Model</th>
+              <th style="text-align:right;" data-i18n="col.per1k">1K Calls</th>
+              <th style="text-align:right;" data-i18n="col.monthly">Monthly</th>
+            </tr>
+          </thead>
+          <tbody id="priceTableBody"></tbody>
+        </table>
+        <div style="margin-top:16px;padding:14px;border-radius:10px;background:#f0fdfa;border:1px solid #99f6e4;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span style="font-size:0.9rem;font-weight:600;color:#0f766e;">Shipping an AI app or SaaS dashboard? Grab 120 crisp SaaS &amp; Notion SVG Icons:</span>
+          <a class="av-btn" href="https://sabbath61.gumroad.com/l/mswhij" target="_blank" rel="noopener" style="text-decoration:none;font-size:0.85rem;">Get SVG Icons ($9 CAD)</a>
+        </div>
+        <div class="av-ad-slot" data-i18n="shared.ad.placeholder">
+          Sponsored / Affiliate Slot (Active only with consent)
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

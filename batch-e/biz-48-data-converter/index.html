@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Client-Side CSV / JSON / SQL Formatter & Converter</title>
+  <meta name="description" content="Free 2026 100% client-side CSV to JSON &amp; SQL INSERT converter (convertisseur CSV JSON SQL Québec Loi 25). Zero server uploads, bilingual EN/FR." />
+  <link rel="canonical" href="https://qc-micro-tools.pages.dev/batch-e/biz-48-data-converter/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Client-Side CSV / JSON / SQL Formatter &amp; Converter" />
+  <meta property="og:description" content="Free 2026 100% client-side CSV to JSON &amp; SQL INSERT converter (convertisseur CSV JSON SQL Québec Loi 25). Zero server uploads, bilingual EN/FR." />
+  <meta property="og:url" content="https://qc-micro-tools.pages.dev/batch-e/biz-48-data-converter/" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Client-Side CSV / JSON / SQL Formatter & Converter","url":"https://qc-micro-tools.pages.dev/batch-e/biz-48-data-converter/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"}}</script>
+  <script src="../../shared/i18n.js"></script>
+  <script src="../../shared/ui.js"></script>
+</head>
+<body>
+  <main class="av-container">
+    <section class="av-hero">
+      <h1 data-i18n="title">100% Client-Side CSV / JSON / SQL Converter</h1>
+      <p data-i18n="subtitle">Convert CSV to JSON or SQL INSERTs without uploading sensitive data to any server (Law 25 safe).</p>
+    </section>
+    <section class="av-card">
+      <div class="av-field"><label for="csvIn" data-i18n="f.in">Paste CSV Input (Header in Row 1)</label><textarea id="csvIn" rows="5">id,name,city
+1,Alex,Montreal
+2,Sophie,Quebec City</textarea></div>
+      <div style="display:flex;gap:10px;margin-bottom:14px;">
+        <button class="av-btn" type="button" onclick="toJson()">CSV → JSON</button>
+        <button class="av-btn" type="button" onclick="toSql()">CSV → SQL INSERT</button>
+      </div>
+      <div class="av-field"><label for="outBox" data-i18n="f.out">Output</label><textarea id="outBox" rows="7"></textarea></div>
+      <div class="av-ad-slot" data-i18n="shared.ad.placeholder">Sponsored / Affiliate Slot (Active only with consent)</div>
+    </section>
+  </main>
+  <script>
+    AV_I18N.registerTranslations({
+      en: { title: '100% Client-Side CSV / JSON / SQL Converter', subtitle: 'Convert CSV to JSON or SQL INSERTs without uploading sensitive data to any server (Law 25 safe).', 'f.in': 'Paste CSV Input (Header in Row 1)', 'f.out': 'Output' },
+      fr: { title: 'Convertisseur CSV / JSON / SQL 100 % local', subtitle: 'Convertissez vos CSV en JSON ou requêtes SQL sans envoyer de données sur un serveur (conforme Loi 25).', 'f.in': 'Collez votre CSV (en-têtes à la ligne 1)', 'f.out': 'Résultat' }
+    });
+    AV_UI.initShell();
+    function parseCsv() {
+      const lines = (document.getElementById('csvIn').value || '').trim().split(/\r?\n/);
+      const headers = lines[0].split(',').map((h) => h.trim());
+      return { headers, rows: lines.slice(1).map((l) => l.split(',').map((v) => v.trim())) };
+    }
+    window.toJson = function () {
+      const { headers, rows } = parseCsv();
+      const obj = rows.map((r) => Object.fromEntries(headers.map((h, i) => [h, r[i] ?? ''])));
+      document.getElementById('outBox').value = JSON.stringify(obj, null, 2);
+    };
+    window.toSql = function () {
+      const { headers, rows } = parseCsv();
+      const cols = headers.join(', ');
+      const sql = rows.map((r) => `INSERT INTO my_table (${cols}) VALUES (${r.map((v) => `'${v.replace(/'/g, "''")}'`).join(', ')});`).join('\n');
+      document.getElementById('outBox').value = sql;
+    };
+    toJson();
+  </script>
+</body>
+</html>

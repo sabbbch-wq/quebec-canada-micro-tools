@@ -1,0 +1,15 @@
+Metric / Indicateur,Value / Valeur,Formula / Notes
+Purchase Price / Prix d'achat ($ CAD),650000,Input
+Down Payment / Mise de fonds (%),0.20,Input
+Down Payment Amount / Mise de fonds ($),=B2*B3,Auto
+Mortgage Principal / Capital hypothécaire ($),=B2-B4,Auto
+Annual Interest Rate / Taux annuel (%),0.0449,Fixed / Fixe
+Amortization Years / Amortissement (ans),25,Input
+Gross Monthly Rent / Loyer mensuel brut ($),3800,Input
+Vacancy Rate / Inoccupation (%),0.03,Input
+Effective Gross Annual Income / Revenu brut effectif ($),=B8*12*(1-B9),Auto
+Municipal + School Taxes / Taxes mun. & scol. ($/an),5200,Input
+Insurance + Maint + Snow / Assur. + entr. ($/an),4200,Input
+Net Operating Income (NOI / RNE) ($),=B10-B11-B12,Auto
+Cap Rate / Taux global d'actualisation (TGA),=B13/B2,Target >= 5.0%
+2026 Quebec Welcome Tax Est. (Standard),=(MIN(B2,61500)*0.005)+(MAX(0,MIN(B2,307800)-61500)*0.01)+(MAX(0,B2-307800)*0.015),2026 Brackets

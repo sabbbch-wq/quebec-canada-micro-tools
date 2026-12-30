@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <rect width="1200" height="900" fill="#1e293b"/>
+  <rect x="60" y="60" width="1080" height="780" rx="24" fill="#0f172a" stroke="#f59e0b" stroke-width="3"/>
+  <text x="120" y="180" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#fbbf24">QUEBEC TRADES &amp; CONTRACTORS (RBQ)</text>
+  <text x="120" y="290" font-family="Segoe UI, Arial, sans-serif" font-size="66" font-weight="800" fill="#ffffff">Contractor Estimate,</text>
+  <text x="120" y="375" font-family="Segoe UI, Arial, sans-serif" font-size="66" font-weight="800" fill="#ffffff">Change-Order &amp;</text>
+  <text x="120" y="460" font-family="Segoe UI, Arial, sans-serif" font-size="56" font-weight="700" fill="#94a3b8">TPS/TVQ + RBQ Invoices</text>
+</svg>

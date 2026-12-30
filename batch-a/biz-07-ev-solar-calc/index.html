@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hydro-Québec Tarif D vs. Gas & EV/Solar Payback Estimator</title>
+  <meta name="description" content="Free 2026 Hydro-Québec Tarif D EV charging &amp; solar payback calculator. Compare gas vs. borne électrique 240V costs in Quebec (EN/FR, 100% client-side)." />
+  <link rel="canonical" href="https://qc-micro-tools.pages.dev/batch-a/biz-07-ev-solar-calc/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Hydro-Québec Tarif D vs. Gas &amp; EV/Solar Payback Estimator" />
+  <meta property="og:description" content="Free 2026 Hydro-Québec Tarif D EV charging &amp; solar payback calculator. Compare gas vs. borne électrique 240V costs in Quebec (EN/FR, 100% client-side)." />
+  <meta property="og:url" content="https://qc-micro-tools.pages.dev/batch-a/biz-07-ev-solar-calc/" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Hydro-Québec Tarif D vs. Gas & EV/Solar Payback Estimator","url":"https://qc-micro-tools.pages.dev/batch-a/biz-07-ev-solar-calc/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"}}</script>
+  <script src="../../shared/i18n.js"></script>
+  <script src="../../shared/quebec-rules.js"></script>
+  <script src="../../shared/ui.js"></script>
+</head>
+<body>
+  <main class="av-container">
+    <section class="av-hero">
+      <h1 data-i18n="title">Hydro-Québec Tarif D vs. Gas & EV/Solar Payback</h1>
+      <p data-i18n="subtitle">Compare gas vs. Hydro-Québec Tarif D ($0.069–$0.1065/kWh) EV charging and solar payback.</p>
+    </section>
+
+    <div class="av-grid">
+      <section class="av-card">
+        <h2 data-i18n="inputs.title">Driving & Energy Parameters</h2>
+        <div class="av-row">
+          <div class="av-field">
+            <label for="annualKm" data-i18n="field.annualKm">Annual Driving (km)</label>
+            <input id="annualKm" type="number" value="20000" min="0" step="1000" />
+          </div>
+          <div class="av-field">
+            <label for="gasPrice" data-i18n="field.gasPrice">Gas Price ($/L)</label>
+            <input id="gasPrice" type="number" value="1.65" min="0" step="0.05" />
+          </div>
+        </div>
+        <div class="av-row">
+          <div class="av-field">
+            <label for="gasL100" data-i18n="field.gasL100">Gas Car (L / 100 km)</label>
+            <input id="gasL100" type="number" value="8.5" min="1" step="0.5" />
+          </div>
+          <div class="av-field">
+            <label for="evKwh100" data-i18n="field.evKwh100">EV Efficiency (kWh / 100 km)</label>
+            <input id="evKwh100" type="number" value="19" min="5" step="1" />
+          </div>
+        </div>
+        <div class="av-field">
+          <label for="hydroTier" data-i18n="field.hydroTier">Hydro-Québec Tarif D Rate</label>
+          <select id="hydroTier">
+            <option value="tier1" data-i18n="opt.tier1">Tier 1 (~$0.069/kWh, &le;40 kWh/day)</option>
+            <option value="tier2" data-i18n="opt.tier2">Tier 2 (~$0.1065/kWh, &gt;40 kWh/day)</option>
+          </select>
+        </div>
+        <div class="av-row">
+          <div class="av-field">
+            <label for="installCost" data-i18n="field.installCost">EV Charger / Solar Net Cost ($)</label>
+            <input id="installCost" type="number" value="1800" min="0" step="200" />
+          </div>
+          <div class="av-field">
+            <label for="solarKwh" data-i18n="field.solarKwh">Annual Solar Output (kWh/yr)</label>
+            <input id="solarKwh" type="number" value="0" min="0" step="500" />
+          </div>
+        </div>
+      </section>
+
+      <section class="av-card">
+        <h2 data-i18n="results.title">Annual Savings & Payback</h2>
+        <div class="av-stat-grid">
+          <div class="av-stat">
+            <div class="av-stat-label" data-i18n="res.gasCost">Annual Gas Cost</div>
+            <div class="av-stat-value danger" id="outGasCost">$0</div>
+          </div>
+          <div class="av-stat">
+            <div class="av-stat-label" data-i18n="res.evCost">Annual Hydro EV Cost</div>
+            <div class="av-stat-value" id="outEvCost">$0</div>
+          </div>
+          <div class="av-stat">
+            <div class="av-stat-label" data-i18n="res.totalSave">Total Annual Savings</div>
+            <div class="av-stat-value success" id="outTotalSave">$0</div>
+          </div>
+          <div class="av-stat">
+            <div class="av-stat-label" data-i18n="res.payback">Payback Period</div>
+            <div class="av-stat-value" id="outPayback">0 yrs</div>
+          </div>
+        </div>
+        <table class="av-table">
+          <tbody>
+            <tr>
+              <td data-i18n="res.evKwhYr">EV Electricity Used / Year</td>
+              <td style="text-align:right;" id="outEvKwh">0 kWh</td>
+            </tr>
+            <tr>
+              <td data-i18n="res.solarSave">Solar Hydro Bill Offset / Year</td>
+              <td style="text-align:right;" id="outSolarSave">$0</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="av-ad-slot" data-i18n="shared.ad.placeholder">
+          Sponsored / Affiliate Slot (Active only with consent)
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

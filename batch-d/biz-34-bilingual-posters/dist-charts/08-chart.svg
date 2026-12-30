@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1600" viewBox="0 0 1200 1600">
+    <rect width="1200" height="1600" fill="#fffbeb"/>
+    <rect x="45" y="45" width="1110" height="1510" rx="32" fill="#ffffff" stroke="#0f766e" stroke-width="8"/>
+    <text x="90" y="150" font-family="Segoe UI, Arial, sans-serif" font-size="48" font-weight="800" fill="#0f766e">Bilingual Kids Chart #8 (EN / FR)</text>
+    <rect x="90" y="230" width="1020" height="105" rx="18" fill="#f0fdfa" stroke="#99f6e4" stroke-width="3"/><text x="130" y="298" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="700" fill="#0f172a">Colors / Couleurs</text><rect x="90" y="370" width="1020" height="105" rx="18" fill="#f0fdfa" stroke="#99f6e4" stroke-width="3"/><text x="130" y="438" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="700" fill="#0f172a">Shapes / Formes</text><rect x="90" y="510" width="1020" height="105" rx="18" fill="#f0fdfa" stroke="#99f6e4" stroke-width="3"/><text x="130" y="578" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="700" fill="#0f172a">Days / Jours</text><rect x="90" y="650" width="1020" height="105" rx="18" fill="#f0fdfa" stroke="#99f6e4" stroke-width="3"/><text x="130" y="718" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="700" fill="#0f172a">Weather / Météo</text>
+    <text x="90" y="1490" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#64748b">Canadian &amp; Quebec Bilingual Kids Series • EN / FR</text>
+  </svg>

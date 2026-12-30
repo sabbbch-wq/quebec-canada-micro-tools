@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Used Car Flip Profit & SAAQ QST Estimator (Quebec)</title>
+  <meta name="description" content="Free 2026 Quebec used car flip profit &amp; SAAQ QST (TVQ 9,975 % / Red Book) calculator. Estimate auto rehab, parts, ROI &amp; revente auto Québec in EN/FR." />
+  <link rel="canonical" href="https://qc-micro-tools.pages.dev/batch-a/biz-02-car-flip-calc/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Used Car Flip Profit &amp; SAAQ QST Estimator (Quebec)" />
+  <meta property="og:description" content="Free 2026 Quebec used car flip profit &amp; SAAQ QST (TVQ 9,975 % / Red Book) calculator. Estimate auto rehab, parts, ROI &amp; revente auto Québec in EN/FR." />
+  <meta property="og:url" content="https://qc-micro-tools.pages.dev/batch-a/biz-02-car-flip-calc/" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Used Car Flip Profit & SAAQ QST Estimator (Quebec)","url":"https://qc-micro-tools.pages.dev/batch-a/biz-02-car-flip-calc/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"}}</script>
+  <script src="../../shared/i18n.js"></script>
+  <script src="../../shared/quebec-rules.js"></script>
+  <script src="../../shared/ui.js"></script>
+</head>
+<body>
+  <main class="av-container">
+    <section class="av-hero">
+      <h1 data-i18n="title">Used Car Flip Profit & SAAQ QST Estimator</h1>
+      <p data-i18n="subtitle">Calculates Quebec SAAQ 9.975% QST (including Red Book rule for vehicles &lt;10 yrs), parts, labor & ROI.</p>
+    </section>
+
+    <div class="av-grid">
+      <section class="av-card">
+        <h2 data-i18n="inputs.title">Vehicle & Rehab Costs</h2>
+        <div class="av-row">
+          <div class="av-field">
+            <label for="buyPrice" data-i18n="field.buyPrice">Purchase Price ($ CAD)</label>
+            <input id="buyPrice" type="number" value="4500" min="0" step="100" />
+          </div>
+          <div class="av-field">
+            <label for="bookValue" data-i18n="field.bookValue">SAAQ / Red Book Value ($)</label>
+            <input id="bookValue" type="number" value="6000" min="0" step="100" />
+          </div>
+        </div>
+        <div class="av-row">
+          <div class="av-field">
+            <label for="ageYears" data-i18n="field.ageYears">Vehicle Age (Years)</label>
+            <input id="ageYears" type="number" value="8" min="0" max="50" />
+          </div>
+          <div class="av-field">
+            <label for="sellerType" data-i18n="field.sellerType">Seller Type</label>
+            <select id="sellerType">
+              <option value="private" data-i18n="opt.private">Private Seller (QST only)</option>
+              <option value="dealer" data-i18n="opt.dealer">Dealer (GST + QST)</option>
+            </select>
+          </div>
+        </div>
+        <div class="av-row">
+          <div class="av-field">
+            <label for="partsCost" data-i18n="field.partsCost">Parts & Tires ($)</label>
+            <input id="partsCost" type="number" value="850" min="0" step="50" />
+          </div>
+          <div class="av-field">
+            <label for="laborCost" data-i18n="field.laborCost">Labor / Inspection ($)</label>
+            <input id="laborCost" type="number" value="400" min="0" step="50" />
+          </div>
+        </div>
+        <div class="av-row">
+          <div class="av-field">
+            <label for="feesCost" data-i18n="field.feesCost">SAAQ Plate / Ads ($)</label>
+            <input id="feesCost" type="number" value="180" min="0" step="20" />
+          </div>
+          <div class="av-field">
+            <label for="sellPrice" data-i18n="field.sellPrice">Expected Resale Price ($)</label>
+            <input id="sellPrice" type="number" value="8500" min="0" step="100" />
+          </div>
+        </div>
+      </section>
+
+      <section class="av-card">
+        <h2 data-i18n="results.title">Flip Profit Breakdown</h2>
+        <div class="av-stat-grid">
+          <div class="av-stat">
+            <div class="av-stat-label" data-i18n="res.netProfit">Net Profit</div>
+            <div class="av-stat-value" id="outNetProfit">$0</div>
+          </div>
+          <div class="av-stat">
+            <div class="av-stat-label" data-i18n="res.roi">ROI (%)</div>
+            <div class="av-stat-value" id="outRoi">0%</div>
+          </div>
+          <div class="av-stat">
+            <div class="av-stat-label" data-i18n="res.allIn">All-In Cost</div>
+            <div class="av-stat-value" id="outAllIn">$0</div>
+          </div>
+          <div class="av-stat">
+            <div class="av-stat-label" data-i18n="res.breakEven">Break-Even Price</div>
+            <div class="av-stat-value" id="outBreakEven">$0</div>
+          </div>
+        </div>
+
+        <table class="av-table">
+          <tbody>
+            <tr>
+              <td data-i18n="res.taxableVal">SAAQ Taxable Value</td>
+              <td style="text-align:right;" id="outTaxableVal">$0</td>
+            </tr>
+            <tr>
+              <td data-i18n="res.gst">GST Paid (5% Dealer only)</td>
+              <td style="text-align:right;" id="outGst">$0</td>
+            </tr>
+            <tr>
+              <td data-i18n="res.qst">SAAQ QST Paid (9.975%)</td>
+              <td style="text-align:right;" id="outQst">$0</td>
+            </tr>
+            <tr>
+              <td data-i18n="res.rehab">Parts + Labor + Fees</td>
+              <td style="text-align:right;" id="outRehab">$0</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="margin-top:16px;padding:14px;border-radius:10px;background:#f0fdfa;border:1px solid #99f6e4;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span style="font-size:0.9rem;font-weight:600;color:#0f766e;">Track flips &amp; equip your garage (Car &amp; Winter Tire Logbook + Torque Blueprint Posters):</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="av-btn" href="https://sabbath61.gumroad.com/l/gdryjl" target="_blank" rel="noopener" style="text-decoration:none;font-size:0.85rem;">Car Logbook ($6 CAD)</a>
+            <a class="av-btn av-btn-outline" href="https://sabbath61.gumroad.com/l/ztqyr" target="_blank" rel="noopener" style="text-decoration:none;font-size:0.85rem;">Garage Posters ($12 CAD)</a>
+          </div>
+        </div>
+        <div class="av-ad-slot" data-i18n="shared.ad.placeholder">
+          Sponsored / Affiliate Slot (Active only with consent)
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

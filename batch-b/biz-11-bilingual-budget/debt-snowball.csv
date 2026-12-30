@@ -1,0 +1,5 @@
+Debt Name / Nom de la dette,Balance ($ CAD),Interest Rate (%),Minimum Payment ($),Extra Snowball ($),Total Monthly (=D+E),Est. Months to Payoff (=B/F)
+Credit Card A / Carte A,1200,19.99,40,200,=D2+E2,=B2/F2
+Car Loan / Prêt Auto,8500,6.9,280,0,=D3+E3,=B3/F3
+Student Loan / Prêt Étudiant,11000,5.5,140,0,=D4+E4,=B4/F4
+Total Debt / Dette Totale,=SUM(B2:B4),,=SUM(D2:D4),=SUM(E2:E4),=SUM(F2:F4),

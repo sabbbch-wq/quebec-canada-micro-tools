@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <rect x="70" y="70" width="1060" height="760" rx="28" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.2"/>
+  <text x="120" y="180" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#5eead4">EN / FR • QUEBEC &amp; CANADA EDITION</text>
+  <text x="120" y="290" font-family="Segoe UI, Arial, sans-serif" font-size="68" font-weight="800" fill="#ffffff">Bilingual Budget &amp;</text>
+  <text x="120" y="375" font-family="Segoe UI, Arial, sans-serif" font-size="68" font-weight="800" fill="#ffffff">CELI / CELIAPP / REER</text>
+  <text x="120" y="460" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="600" fill="#cbd5e1">+ Debt Snowball Tracker (CSV / Excel)</text>
+  <rect x="120" y="540" width="960" height="200" rx="16" fill="#0f172a" fill-opacity="0.55" stroke="#5eead4" stroke-opacity="0.4"/>
+  <text x="160" y="615" font-family="Segoe UI, Arial, sans-serif" font-size="32" fill="#f8fafc">✓ Instant Excel &amp; Google Sheets Formulas</text>
+  <text x="160" y="675" font-family="Segoe UI, Arial, sans-serif" font-size="32" fill="#f8fafc">✓ CELI (TFSA), CELIAPP (FHSA) &amp; REER (RRSP) Ready</text>
+</svg>

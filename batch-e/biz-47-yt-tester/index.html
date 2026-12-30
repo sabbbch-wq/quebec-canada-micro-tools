@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Thumbnail & Title Mobile Feed Previewer + Scorer</title>
+  <meta name="description" content="Free 2026 YouTube thumbnail &amp; title mobile previewer + CTR scorer (prévisualiseur miniature YouTube EN/FR). 100% client-side &amp; Quebec Law 25 private." />
+  <link rel="canonical" href="https://qc-micro-tools.pages.dev/batch-e/biz-47-yt-tester/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="YouTube Thumbnail &amp; Title Mobile Feed Previewer + Scorer" />
+  <meta property="og:description" content="Free 2026 YouTube thumbnail &amp; title mobile previewer + CTR scorer (prévisualiseur miniature YouTube EN/FR). 100% client-side &amp; Quebec Law 25 private." />
+  <meta property="og:url" content="https://qc-micro-tools.pages.dev/batch-e/biz-47-yt-tester/" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"YouTube Thumbnail & Title Mobile Feed Previewer + Scorer","url":"https://qc-micro-tools.pages.dev/batch-e/biz-47-yt-tester/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"}}</script>
+  <script src="../../shared/i18n.js"></script>
+  <script src="../../shared/ui.js"></script>
+</head>
+<body>
+  <main class="av-container">
+    <section class="av-hero">
+      <h1 data-i18n="title">YouTube Thumbnail & Title Mobile Feed Previewer</h1>
+      <p data-i18n="subtitle">Test your thumbnail in Light/Dark mobile feeds and score your title length & power words locally.</p>
+    </section>
+    <div class="av-grid">
+      <section class="av-card">
+        <div class="av-field"><label for="ytTitle" data-i18n="f.title">Video Title</label><input id="ytTitle" type="text" value="Why I Stopped Paying 14.975% Tax on Unused Apps (Quebec)" /></div>
+        <div class="av-field"><label for="ytChan" data-i18n="f.chan">Channel Name</label><input id="ytChan" type="text" value="Quebec Money Lab" /></div>
+        <div class="av-field"><label for="thumbFile" data-i18n="f.thumb">Upload Thumbnail (16:9)</label><input id="thumbFile" type="file" accept="image/*" /></div>
+        <div class="av-field"><label for="themeMode" data-i18n="f.theme">Feed Theme</label><select id="themeMode"><option value="dark">Dark Mode</option><option value="light">Light Mode</option></select></div>
+        <div class="av-stat"><div class="av-stat-label" data-i18n="f.score">Title CTR Score</div><div class="av-stat-value success" id="outScore">85 / 100</div></div>
+      </section>
+      <section class="av-card">
+        <div id="phoneFeed" style="max-width:360px;margin:0 auto;border-radius:18px;padding:14px;background:#0f0f0f;color:#fff;">
+          <div id="thumbBox" style="width:100%;aspect-ratio:16/9;background:#1e293b;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-weight:700;">1280 × 720 PREVIEW</div>
+          <div style="margin-top:10px;font-weight:700;font-size:0.95rem;line-height:1.3;" id="prevTitle"></div>
+          <div style="font-size:0.8rem;opacity:0.7;margin-top:4px;" id="prevMeta"></div>
+        </div>
+        <div style="margin-top:16px;padding:14px;border-radius:10px;background:#f0fdfa;border:1px solid #99f6e4;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span style="font-size:0.9rem;font-weight:600;color:#0f766e;">Boost CTR &amp; retention with 150 Proven Short-Form &amp; YouTube Hooks (EN/FR):</span>
+          <a class="av-btn" href="https://sabbath61.gumroad.com/l/cnwqpw" target="_blank" rel="noopener" style="text-decoration:none;font-size:0.85rem;">Get Video Hooks ($7 CAD)</a>
+        </div>
+        <div class="av-ad-slot" data-i18n="shared.ad.placeholder">Sponsored / Affiliate Slot (Active only with consent)</div>
+      </section>
+    </div>
+  </main>
+  <script>
+    AV_I18N.registerTranslations({
+      en: { title: 'YouTube Thumbnail & Title Mobile Feed Previewer', subtitle: 'Test your thumbnail in Light/Dark mobile feeds and score your title length & power words locally.', 'f.title': 'Video Title', 'f.chan': 'Channel Name', 'f.thumb': 'Upload Thumbnail (16:9)', 'f.theme': 'Feed Theme', 'f.score': 'Title CTR Score' },
+      fr: { title: 'Prévisualiseur de miniature et titre YouTube (Mobile)', subtitle: 'Testez votre miniature en mode clair/sombre et évaluez la longueur et les mots-clés du titre.', 'f.title': 'Titre de la vidéo', 'f.chan': 'Nom de la chaîne', 'f.thumb': 'Téléverser une miniature (16:9)', 'f.theme': 'Thème du fil', 'f.score': 'Score CTR du titre' }
+    });
+    AV_UI.initShell();
+    const powerWords = ['why', 'how', 'stop', 'secret', 'mistake', 'free', '2026', 'never', 'best', 'pourquoi', 'comment', 'erreur', 'gratuit'];
+    function update() {
+      const t = document.getElementById('ytTitle').value || '';
+      const c = document.getElementById('ytChan').value || 'Channel';
+      const dark = document.getElementById('themeMode').value === 'dark';
+      const feed = document.getElementById('phoneFeed');
+      feed.style.background = dark ? '#0f0f0f' : '#ffffff';
+      feed.style.color = dark ? '#ffffff' : '#0f0f0f';
+      feed.style.border = dark ? 'none' : '1px solid #e2e8f0';
+      document.getElementById('prevTitle').textContent = t.length > 65 ? t.slice(0, 62) + '...' : t;
+      document.getElementById('prevMeta').textContent = `${c} • 12K views • 2 hours ago`;
+
+      let score = 50;
+      if (t.length >= 35 && t.length <= 62) score += 25;
+      if (/\d/.test(t)) score += 10;
+      if (powerWords.some((w) => t.toLowerCase().includes(w))) score += 15;
+      document.getElementById('outScore').textContent = `${Math.min(100, score)} / 100`;
+    }
+    document.getElementById('thumbFile').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        document.getElementById('thumbBox').innerHTML = `<img src="${ev.target.result}" style="width:100%;height:100%;object-fit:cover;"/>`;
+      };
+      reader.readAsDataURL(file);
+    });
+    ['ytTitle', 'ytChan', 'themeMode'].forEach((id) => document.getElementById(id).addEventListener('input', update));
+    update();
+  </script>
+</body>
+</html>

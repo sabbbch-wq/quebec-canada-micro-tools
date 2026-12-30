@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1600" viewBox="0 0 1200 1600">
+    <rect width="1200" height="1600" fill="#0c4a6e"/>
+    <rect x="40" y="40" width="1120" height="1520" fill="none" stroke="#bae6fd" stroke-width="4"/>
+    <text x="80" y="130" font-family="Consolas, monospace" font-size="34" font-weight="700" fill="#bae6fd">GARAGE REFERENCE SHEET #12 — METRIC FLUIDS & SPECS</text>
+    <text x="80" y="185" font-family="Consolas, monospace" font-size="28" fill="#7dd3fc">FICHE ATELIER #12 — SPÉCIFICATIONS MÉTRIQUES</text>
+    <line x1="80" y1="220" x2="1120" y2="220" stroke="#38bdf8" stroke-width="2"/>
+    <text x="80" y="320" font-family="Consolas, monospace" font-size="30" fill="#ffffff">• Engine Oil Drain Plug: 30–40 Nm</text><text x="80" y="410" font-family="Consolas, monospace" font-size="30" fill="#ffffff">• Brake Caliper Bracket: 85–110 Nm</text><text x="80" y="500" font-family="Consolas, monospace" font-size="30" fill="#ffffff">• Coolant Freeze Protection: -37°C (50/50 Mix)</text>
+    <text x="80" y="1490" font-family="Consolas, monospace" font-size="22" fill="#7dd3fc">GARAGE BLUEPRINT SERIES • METRIC / IMPERIAL • EN/FR</text>
+  </svg>

@@ -1,0 +1,5 @@
+Unit / Logement,Current Monthly Rent ($),2026 TAL Base % (5.9%),Municipal Tax Increase Share ($),Major Repairs Share ($),New Proposed Rent (=B*(1+C)+D+E),Annual Gain (= (F-B)*12)
+Unit 1 (Ground Floor / RDC),1650,0.059,18,0,=B2*(1+C2)+D2+E2,=(F2-B2)*12
+Unit 2 (2nd Floor / 2e),1450,0.059,16,0,=B3*(1+C3)+D3+E3,=(F3-B3)*12
+Unit 3 (3rd Floor / 3e),1200,0.059,14,0,=B4*(1+C4)+D4+E4,=(F4-B4)*12
+Total,=SUM(B2:B4),,,=SUM(F2:F4),=SUM(G2:G4)

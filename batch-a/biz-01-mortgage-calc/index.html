@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quebec Mortgage Renewal, Penalty & 2026 Welcome Tax Calculator</title>
+  <meta name="description" content="Free 2026 Quebec mortgage renewal, IRD penalty &amp; Welcome Tax (taxe de bienvenue / droits de mutation) calculator for Montreal &amp; QC. Bilingual EN/FR, 100% client-side." />
+  <link rel="canonical" href="https://qc-micro-tools.pages.dev/batch-a/biz-01-mortgage-calc/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Quebec Mortgage Renewal, Penalty &amp; 2026 Welcome Tax Calculator" />
+  <meta property="og:description" content="Free 2026 Quebec mortgage renewal, IRD penalty &amp; Welcome Tax (taxe de bienvenue / droits de mutation) calculator for Montreal &amp; QC. Bilingual EN/FR, 100% client-side." />
+  <meta property="og:url" content="https://qc-micro-tools.pages.dev/batch-a/biz-01-mortgage-calc/" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Quebec Mortgage Renewal, Penalty & 2026 Welcome Tax Calculator","url":"https://qc-micro-tools.pages.dev/batch-a/biz-01-mortgage-calc/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"}}</script>
+  <script src="../../shared/i18n.js"></script>
+  <script src="../../shared/quebec-rules.js"></script>
+  <script src="../../shared/ui.js"></script>
+</head>
+<body>
+  <main class="av-container">
+    <section class="av-hero">
+      <h1 data-i18n="title">Quebec Mortgage, Penalty & 2026 Welcome Tax Calculator</h1>
+      <p data-i18n="subtitle">Uses Canadian semi-annual fixed compounding & 2026 Quebec Droits de Mutation brackets.</p>
+    </section>
+
+    <div class="av-grid">
+      <section class="av-card">
+        <h2 data-i18n="inputs.mortgage">Mortgage & Penalty Inputs</h2>
+        <div class="av-field">
+          <label for="balance" data-i18n="field.balance">Mortgage Balance ($ CAD)</label>
+          <input id="balance" type="number" value="400000" min="0" step="1000" />
+        </div>
+        <div class="av-row">
+          <div class="av-field">
+            <label for="currentRate" data-i18n="field.currentRate">Current Rate (%)</label>
+            <input id="currentRate" type="number" value="5.29" min="0" max="20" step="0.01" />
+          </div>
+          <div class="av-field">
+            <label for="newRate" data-i18n="field.newRate">New / Comparison Rate (%)</label>
+            <input id="newRate" type="number" value="4.19" min="0" max="20" step="0.01" />
+          </div>
+        </div>
+        <div class="av-row">
+          <div class="av-field">
+            <label for="monthsLeft" data-i18n="field.monthsLeft">Months Left in Term</label>
+            <input id="monthsLeft" type="number" value="18" min="1" max="120" />
+          </div>
+          <div class="av-field">
+            <label for="amort" data-i18n="field.amort">Amortization (Years)</label>
+            <input id="amort" type="number" value="25" min="1" max="35" />
+          </div>
+        </div>
+        <div class="av-field">
+          <label for="rateType" data-i18n="field.rateType">Rate Type (Compounding)</label>
+          <select id="rateType">
+            <option value="fixed" data-i18n="opt.fixed">Fixed (Semi-Annual Canadian)</option>
+            <option value="variable" data-i18n="opt.variable">Variable (Monthly)</option>
+          </select>
+        </div>
+
+        <hr style="border:none;border-top:1px solid var(--border);margin:18px 0;" />
+        <h2 data-i18n="inputs.welcome">2026 Quebec Welcome Tax (Droits de Mutation)</h2>
+        <div class="av-field">
+          <label for="propPrice" data-i18n="field.propPrice">Property Purchase Price ($ CAD)</label>
+          <input id="propPrice" type="number" value="500000" min="0" step="5000" />
+        </div>
+        <div class="av-row">
+          <div class="av-field">
+            <label for="city" data-i18n="field.city">Municipality</label>
+            <select id="city">
+              <option value="standard" data-i18n="opt.standard">Standard Quebec</option>
+              <option value="montreal" data-i18n="opt.montreal">Montreal (2026 Brackets)</option>
+            </select>
+          </div>
+          <div class="av-field" style="display:flex;align-items:center;gap:8px;padding-top:22px;">
+            <input id="firstTime" type="checkbox" style="width:auto;" />
+            <label for="firstTime" style="margin:0;" data-i18n="field.firstTime">First-Time Buyer ($5,875 credit)</label>
+          </div>
+        </div>
+      </section>
+
+      <section class="av-card">
+        <h2 data-i18n="results.title">Results Summary</h2>
+        <div class="av-stat-grid">
+          <div class="av-stat">
+            <div class="av-stat-label" data-i18n="res.currPay">Current Monthly</div>
+            <div class="av-stat-value" id="outCurrPay">$0</div>
+          </div>
+          <div class="av-stat">
+            <div class="av-stat-label" data-i18n="res.newPay">New Monthly</div>
+            <div class="av-stat-value success" id="outNewPay">$0</div>
+          </div>
+          <div class="av-stat">
+            <div class="av-stat-label" data-i18n="res.threeMo">3-Month Penalty</div>
+            <div class="av-stat-value" id="outThreeMo">$0</div>
+          </div>
+          <div class="av-stat">
+            <div class="av-stat-label" data-i18n="res.ird">Est. IRD Penalty</div>
+            <div class="av-stat-value danger" id="outIrd">$0</div>
+          </div>
+        </div>
+
+        <table class="av-table">
+          <tbody>
+            <tr>
+              <td data-i18n="res.estPenalty">Estimated Break Penalty (Greater of 3-Mo / IRD for Fixed)</td>
+              <td style="text-align:right;font-weight:700;" id="outPenalty">$0</td>
+            </tr>
+            <tr>
+              <td data-i18n="res.monthlySave">Monthly Payment Savings</td>
+              <td style="text-align:right;font-weight:700;" id="outMonthlySave">$0</td>
+            </tr>
+            <tr>
+              <td data-i18n="res.welcomeGross">2026 Welcome Tax (Gross)</td>
+              <td style="text-align:right;" id="outWelcomeGross">$0</td>
+            </tr>
+            <tr>
+              <td data-i18n="res.welcomeCredit">First-Time Buyer Credit</td>
+              <td style="text-align:right;color:var(--success);" id="outWelcomeCredit">-$0</td>
+            </tr>
+            <tr>
+              <td data-i18n="res.welcomeNet">Net Welcome Tax Payable</td>
+              <td style="text-align:right;font-weight:700;color:var(--primary);" id="outWelcomeNet">$0</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="margin-top:16px;padding:14px;border-radius:10px;background:#f0fdfa;border:1px solid #99f6e4;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span style="font-size:0.9rem;font-weight:600;color:#0f766e;">Buying a Quebec Duplex/Triplex? Get the 2026 Plex &amp; TAL Excel Analyzer Pack:</span>
+          <a class="av-btn" href="https://sabbath61.gumroad.com/l/lecltw" target="_blank" rel="noopener" style="text-decoration:none;font-size:0.85rem;">Get Pack ($14 CAD)</a>
+        </div>
+        <div class="av-ad-slot" id="ad-slot" data-i18n="shared.ad.placeholder">
+          Sponsored / Affiliate Slot (Active only with consent)
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
