@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 Canada TFSA &amp; FHSA Contribution Room Calculator (EN/FR)</title>
+  <meta name="description" content="Free 2027 Canadian TFSA ($7,500 limit) &amp; FHSA ($8,000/yr, $40k lifetime) contribution room calculator in English &amp; French. Includes December withdrawal re-contribution warning." />
+  <link rel="canonical" href="https://qc-micro-tools.pages.dev/batch-a/biz-51-tfsa-fhsa-calc/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="2027 Canada TFSA &amp; FHSA Contribution Room Calculator (EN/FR)" />
+  <meta property="og:description" content="Calculate your exact 2027 TFSA &amp; FHSA room, avoid the 1%/month over-contribution penalty, and plan tax-free growth." />
+  <meta property="og:url" content="https://qc-micro-tools.pages.dev/batch-a/biz-51-tfsa-fhsa-calc/" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"2027 Canada TFSA & FHSA Contribution Room Calculator","url":"https://qc-micro-tools.pages.dev/batch-a/biz-51-tfsa-fhsa-calc/","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"}}</script>
+  <script src="../../shared/i18n.js"></script>
+  <script src="../../shared/ui.js"></script>
+</head>
+<body>
+  <main class="av-container">
+    <section class="av-hero">
+      <h1 data-i18n="title">2027 TFSA &amp; FHSA Contribution Room Calculator</h1>
+      <p data-i18n="subtitle">Estimate your 2027 TFSA room ($7,500 new annual limit) + FHSA carryforward and avoid the 1%/month CRA over-contribution penalty.</p>
+    </section>
+    <div class="av-grid">
+      <section class="av-card">
+        <h2 data-i18n="inTitle">Your Room Inputs</h2>
+        <div class="av-field"><label for="unusedTfsa" data-i18n="f.unused">Unused TFSA Room Carried Forward ($ CAD)</label><input id="unusedTfsa" type="number" value="14000" min="0" step="500" /></div>
+        <div class="av-field"><label for="prevWithdraw" data-i18n="f.wd">TFSA Withdrawals Made Last Year ($ CAD)</label><input id="prevWithdraw" type="number" value="2500" min="0" step="250" /></div>
+        <div class="av-field"><label for="fhsaPrev" data-i18n="f.fhsa">Unused FHSA Carryforward (Max $8,000)</label><input id="fhsaPrev" type="number" value="8000" min="0" max="8000" step="500" /></div>
+        <div class="av-field"><label for="fhsaTotal" data-i18n="f.fhsaTot">Lifetime FHSA Contributed So Far (Max $40,000)</label><input id="fhsaTotal" type="number" value="0" min="0" max="40000" step="500" /></div>
+      </section>
+      <section class="av-card">
+        <h2 data-i18n="outTitle">2027 Available Room</h2>
+        <div class="av-stat-grid">
+          <div class="av-stat"><div class="av-stat-label" data-i18n="r.tfsa">Total 2027 TFSA Room</div><div class="av-stat-value success" id="outTfsa">$0</div></div>
+          <div class="av-stat"><div class="av-stat-label" data-i18n="r.fhsa">2027 FHSA Room</div><div class="av-stat-value" id="outFhsa">$0</div></div>
+        </div>
+        <p id="noteOut" style="font-size:0.86rem;color:var(--muted);margin-top:12px;"></p>
+        <div style="margin-top:16px;padding:14px;border-radius:10px;background:#f0fdfa;border:1px solid #99f6e4;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span style="font-size:0.9rem;font-weight:600;color:#0f766e;">Get all 17+ EN/FR Quebec Budget, Real Estate &amp; Tax Kits in one bundle:</span>
+          <a class="av-btn" href="https://sabbath61.gumroad.com/l/awufmh" target="_blank" rel="noopener" style="text-decoration:none;font-size:0.85rem;">Complete Bundle ($29 CAD)</a>
+        </div>
+        <div class="av-ad-slot" data-i18n="shared.ad.placeholder">Sponsored / Affiliate Slot (Active only with consent)</div>
+      </section>
+    </div>
+  </main>
+  <script>
+    AV_I18N.registerTranslations({
+      en: {
+        title: '2027 TFSA & FHSA Contribution Room Calculator',
+        subtitle: 'Estimate your 2027 TFSA room ($7,500 new annual limit) + FHSA carryforward and avoid the 1%/month CRA over-contribution penalty.',
+        inTitle: 'Your Room Inputs', outTitle: '2027 Available Room',
+        'f.unused': 'Unused TFSA Room Carried Forward ($ CAD)', 'f.wd': 'TFSA Withdrawals Made Last Year ($ CAD)',
+        'f.fhsa': 'Unused FHSA Carryforward (Max $8,000)', 'f.fhsaTot': 'Lifetime FHSA Contributed So Far (Max $40,000)',
+        'r.tfsa': 'Total 2027 TFSA Room', 'r.fhsa': '2027 FHSA Room'
+      },
+      fr: {
+        title: 'Calculateur droits CELI et CELIAPP 2027',
+        subtitle: 'Estimez vos droits CELI 2027 (plafond annuel 7 500 $) et CELIAPP pour éviter la pénalité de 1 %/mois de l’ARC.',
+        inTitle: 'Vos paramètres', outTitle: 'Droits disponibles en 2027',
+        'f.unused': 'Droits CELI inutilisés reportés ($ CAD)', 'f.wd': 'Retraits CELI effectués l’an dernier ($ CAD)',
+        'f.fhsa': 'Report CELIAPP inutilisé (max 8 000 $)', 'f.fhsaTot': 'Cotisations CELIAPP à vie à ce jour (max 40 000 $)',
+        'r.tfsa': 'Droits CELI totaux 2027', 'r.fhsa': 'Droits CELIAPP 2027'
+      }
+    });
+    AV_UI.initShell();
+    function calc() {
+      const u = Math.max(0, Number(document.getElementById('unusedTfsa').value) || 0);
+      const w = Math.max(0, Number(document.getElementById('prevWithdraw').value) || 0);
+      const fc = Math.min(8000, Math.max(0, Number(document.getElementById('fhsaPrev').value) || 0));
+      const ft = Math.min(40000, Math.max(0, Number(document.getElementById('fhsaTotal').value) || 0));
+      const tfsaTotal = 7500 + u + w;
+      const fhsaAvail = Math.min(40000 - ft, 8000 + fc);
+      document.getElementById('outTfsa').textContent = AV_UI.formatCAD(tfsaTotal);
+      document.getElementById('outFhsa').textContent = AV_UI.formatCAD(fhsaAvail);
+      document.getElementById('noteOut').textContent = AV_I18N.getLang() === 'fr'
+        ? 'Rappel : attendez le 1er janvier avant de re-déposer un retrait de l’an dernier, et vérifiez Mon dossier ARC au printemps.'
+        : 'Reminder: wait until Jan 1 to re-contribute prior-year withdrawals, and verify CRA My Account once spring slips settle.';
+    }
+    ['unusedTfsa', 'prevWithdraw', 'fhsaPrev', 'fhsaTotal'].forEach((id) => document.getElementById(id).addEventListener('input', calc));
+    window.addEventListener('av:langchange', calc);
+    calc();
+  </script>
+</body>
+</html>

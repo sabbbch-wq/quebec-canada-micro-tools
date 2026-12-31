@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 Quebec Paycheque &amp; QPP/QPIP/EI Reset Estimator (EN/FR)</title>
+  <meta name="description" content="Free 2027 Quebec net paycheque estimator (calculateur paie nette Québec RRQ RQAP AE impôt). See why your first January paycheque drops when QPP/EI reset." />
+  <link rel="canonical" href="https://qc-micro-tools.pages.dev/batch-a/biz-52-qc-paycheque-calc/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="2027 Quebec Paycheque &amp; QPP/QPIP/EI Reset Estimator (EN/FR)" />
+  <meta property="og:description" content="Estimate bi-weekly net pay in Quebec with federal/provincial tax, RRQ/QPP, RQAP/QPIP, and EI deductions." />
+  <meta property="og:url" content="https://qc-micro-tools.pages.dev/batch-a/biz-52-qc-paycheque-calc/" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"2027 Quebec Paycheque & QPP/QPIP/EI Reset Estimator","url":"https://qc-micro-tools.pages.dev/batch-a/biz-52-qc-paycheque-calc/","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"}}</script>
+  <script src="../../shared/i18n.js"></script>
+  <script src="../../shared/ui.js"></script>
+</head>
+<body>
+  <main class="av-container">
+    <section class="av-hero">
+      <h1 data-i18n="title">2027 Quebec Net Paycheque &amp; January Reset Estimator</h1>
+      <p data-i18n="subtitle">Estimate your bi-weekly take-home pay in Quebec after federal/QC tax, RRQ (QPP), RQAP (QPIP), and EI deductions.</p>
+    </section>
+    <div class="av-grid">
+      <section class="av-card">
+        <h2 data-i18n="inTitle">Salary Inputs</h2>
+        <div class="av-field"><label for="salary" data-i18n="f.sal">Annual Gross Salary ($ CAD)</label><input id="salary" type="number" value="85000" min="0" step="1000" /></div>
+        <div class="av-field"><label for="taxEst" data-i18n="f.tax">Combined Fed + QC Effective Tax Rate (%)</label><input id="taxEst" type="number" value="22" min="0" max="55" step="0.5" /></div>
+      </section>
+      <section class="av-card">
+        <h2 data-i18n="outTitle">Bi-Weekly Breakdown (26 Pays)</h2>
+        <div class="av-stat-grid">
+          <div class="av-stat"><div class="av-stat-label" data-i18n="r.net">Estimated Bi-Weekly Net</div><div class="av-stat-value success" id="outNet">$0</div></div>
+          <div class="av-stat"><div class="av-stat-label" data-i18n="r.ded">QPP + QPIP + EI / Pay</div><div class="av-stat-value danger" id="outPayroll">$0</div></div>
+        </div>
+        <table class="av-table">
+          <tbody>
+            <tr><td data-i18n="r.gross">Gross Bi-Weekly</td><td style="text-align:right;" id="outGross">$0</td></tr>
+            <tr><td data-i18n="r.inc">Est. Fed + QC Income Tax</td><td style="text-align:right;" id="outTax">$0</td></tr>
+          </tbody>
+        </table>
+        <div style="margin-top:16px;padding:14px;border-radius:10px;background:#f0fdfa;border:1px solid #99f6e4;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span style="font-size:0.9rem;font-weight:600;color:#0f766e;">Track your 2027 paycheques, debt snowball &amp; CELI/REER in EN/FR:</span>
+          <a class="av-btn" href="https://sabbath61.gumroad.com/l/gvwajkc" target="_blank" rel="noopener" style="text-decoration:none;font-size:0.85rem;">Budget Kit ($9 CAD)</a>
+        </div>
+        <div class="av-ad-slot" data-i18n="shared.ad.placeholder">Sponsored / Affiliate Slot (Active only with consent)</div>
+      </section>
+    </div>
+  </main>
+  <script>
+    AV_I18N.registerTranslations({
+      en: {
+        title: '2027 Quebec Net Paycheque & January Reset Estimator',
+        subtitle: 'Estimate your bi-weekly take-home pay in Quebec after federal/QC tax, RRQ (QPP), RQAP (QPIP), and EI deductions.',
+        inTitle: 'Salary Inputs', outTitle: 'Bi-Weekly Breakdown (26 Pays)',
+        'f.sal': 'Annual Gross Salary ($ CAD)', 'f.tax': 'Combined Fed + QC Effective Tax Rate (%)',
+        'r.net': 'Estimated Bi-Weekly Net', 'r.ded': 'QPP + QPIP + EI / Pay',
+        'r.gross': 'Gross Bi-Weekly', 'r.inc': 'Est. Fed + QC Income Tax'
+      },
+      fr: {
+        title: 'Estimateur de paie nette Québec 2027 (RRQ / RQAP / AE)',
+        subtitle: 'Estimez votre paie nette aux deux semaines au Québec après impôt fédéral/QC, RRQ, RQAP et assurance-emploi.',
+        inTitle: 'Paramètres salariaux', outTitle: 'Ventilation aux 2 semaines (26 paies)',
+        'f.sal': 'Salaire brut annuel ($ CAD)', 'f.tax': 'Taux effectif combiné Féd. + QC (%)',
+        'r.net': 'Paie nette estimée / 2 sem.', 'r.ded': 'RRQ + RQAP + AE / paie',
+        'r.gross': 'Brut aux 2 semaines', 'r.inc': 'Impôt Féd. + QC estimé'
+      }
+    });
+    AV_UI.initShell();
+    function calc() {
+      const sal = Math.max(0, Number(document.getElementById('salary').value) || 0);
+      const taxPct = Math.max(0, Number(document.getElementById('taxEst').value) || 0) / 100;
+      const grossPay = sal / 26;
+      const qpp = Math.min(sal, 73000) * 0.064 / 26;
+      const qpip = Math.min(sal, 98000) * 0.00494 / 26;
+      const ei = Math.min(sal, 65700) * 0.0131 / 26;
+      const payroll = qpp + qpip + ei;
+      const incTax = grossPay * taxPct;
+      const net = Math.max(0, grossPay - payroll - incTax);
+      document.getElementById('outGross').textContent = AV_UI.formatCAD(grossPay);
+      document.getElementById('outTax').textContent = AV_UI.formatCAD(incTax);
+      document.getElementById('outPayroll').textContent = AV_UI.formatCAD(payroll);
+      document.getElementById('outNet').textContent = AV_UI.formatCAD(net);
+    }
+    ['salary', 'taxEst'].forEach((id) => document.getElementById(id).addEventListener('input', calc));
+    calc();
+  </script>
+</body>
+</html>
