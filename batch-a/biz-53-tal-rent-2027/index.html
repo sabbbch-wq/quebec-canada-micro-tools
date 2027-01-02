@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 Quebec TAL Rent Increase Calculator (EN/FR)</title>
+  <meta name="description" content="Free 2027 Quebec TAL (Tribunal administratif du logement) rent increase estimator in English &amp; French. Factor in heating, municipal taxes, insurance, and major repairs." />
+  <link rel="canonical" href="https://qc-micro-tools.pages.dev/batch-a/biz-53-tal-rent-2027/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="2027 Quebec TAL Rent Increase Calculator (EN/FR)" />
+  <meta property="og:description" content="Estimate fair 2027 Quebec residential rent adjustments (augmentation loyer TAL Québec) with taxes, insurance, and capital work." />
+  <meta property="og:url" content="https://qc-micro-tools.pages.dev/batch-a/biz-53-tal-rent-2027/" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"2027 Quebec TAL Rent Increase Calculator","url":"https://qc-micro-tools.pages.dev/batch-a/biz-53-tal-rent-2027/","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"}}</script>
+  <script src="../../shared/i18n.js"></script>
+  <script src="../../shared/ui.js"></script>
+</head>
+<body>
+  <main class="av-container">
+    <section class="av-hero">
+      <h1 data-i18n="title">2027 Quebec TAL Rent Increase Estimator</h1>
+      <p data-i18n="subtitle">Estimate 2027 Quebec residential rent adjustments including base guideline, municipal/school tax hikes, insurance, and major repairs.</p>
+    </section>
+    <div class="av-grid">
+      <section class="av-card">
+        <h2 data-i18n="inTitle">Lease &amp; Building Inputs</h2>
+        <div class="av-field"><label for="curRent" data-i18n="f.rent">Current Monthly Rent ($ CAD)</label><input id="curRent" type="number" value="1450" min="0" step="25" /></div>
+        <div class="av-field"><label for="basePct" data-i18n="f.base">Base Guideline Estimate (%)</label><input id="basePct" type="number" value="4.5" min="0" max="15" step="0.1" /></div>
+        <div class="av-field"><label for="taxDelta" data-i18n="f.tax">Annual Tax &amp; Insurance Increase / Unit ($)</label><input id="taxDelta" type="number" value="240" min="0" step="20" /></div>
+        <div class="av-field"><label for="capWork" data-i18n="f.cap">Major Capital Repairs / Unit ($)</label><input id="capWork" type="number" value="0" min="0" step="100" /></div>
+      </section>
+      <section class="av-card">
+        <h2 data-i18n="outTitle">Estimated New Rent</h2>
+        <div class="av-stat-grid">
+          <div class="av-stat"><div class="av-stat-label" data-i18n="r.new">Estimated New Monthly Rent</div><div class="av-stat-value success" id="outNew">$0</div></div>
+          <div class="av-stat"><div class="av-stat-label" data-i18n="r.inc">Monthly Increase ($) / %</div><div class="av-stat-value" id="outInc">$0</div></div>
+        </div>
+        <div style="margin-top:16px;padding:14px;border-radius:10px;background:#f0fdfa;border:1px solid #99f6e4;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span style="font-size:0.9rem;font-weight:600;color:#0f766e;">Full Quebec Plex Deal Analyzer &amp; 2027 TAL Worksheet + 16 other kits:</span>
+          <a class="av-btn" href="https://sabbath61.gumroad.com/l/awufmh" target="_blank" rel="noopener" style="text-decoration:none;font-size:0.85rem;">Complete Bundle ($19 CAD)</a>
+        </div>
+        <div class="av-ad-slot" data-i18n="shared.ad.placeholder">Sponsored / Affiliate Slot (Active only with consent)</div>
+      </section>
+    </div>
+  </main>
+  <script>
+    AV_I18N.registerTranslations({
+      en: {
+        title: '2027 Quebec TAL Rent Increase Estimator',
+        subtitle: 'Estimate 2027 Quebec residential rent adjustments including base guideline, municipal/school tax hikes, insurance, and major repairs.',
+        inTitle: 'Lease & Building Inputs', outTitle: 'Estimated New Rent',
+        'f.rent': 'Current Monthly Rent ($ CAD)', 'f.base': 'Base Guideline Estimate (%)',
+        'f.tax': 'Annual Tax & Insurance Increase / Unit ($)', 'f.cap': 'Major Capital Repairs / Unit ($)',
+        'r.new': 'Estimated New Monthly Rent', 'r.inc': 'Monthly Increase ($) / %'
+      },
+      fr: {
+        title: 'Estimateur d’augmentation de loyer TAL Québec 2027',
+        subtitle: 'Estimez l’ajustement de loyer 2027 au Québec selon le taux de base, la hausse des taxes/assurances et les travaux majeurs.',
+        inTitle: 'Paramètres du logement', outTitle: 'Nouveau loyer estimé',
+        'f.rent': 'Loyer mensuel actuel ($ CAD)', 'f.base': 'Taux de base estimé (%)',
+        'f.tax': 'Hausse annuelle taxes et assurances / log. ($)', 'f.cap': 'Travaux majeurs / logement ($)',
+        'r.new': 'Nouveau loyer mensuel estimé', 'r.inc': 'Hausse mensuelle ($) / %'
+      }
+    });
+    AV_UI.initShell();
+    function calc() {
+      const rent = Math.max(0, Number(document.getElementById('curRent').value) || 0);
+      const base = Math.max(0, Number(document.getElementById('basePct').value) || 0) / 100;
+      const tax = Math.max(0, Number(document.getElementById('taxDelta').value) || 0);
+      const cap = Math.max(0, Number(document.getElementById('capWork').value) || 0);
+      const monthlyInc = rent * base + (tax / 12) + (cap * 0.045 / 12);
+      const newRent = rent + monthlyInc;
+      const pct = rent > 0 ? (monthlyInc / rent) * 100 : 0;
+      document.getElementById('outNew').textContent = AV_UI.formatCAD(newRent);
+      document.getElementById('outInc').textContent = `${AV_UI.formatCAD(monthlyInc)} (${pct.toFixed(1)}%)`;
+    }
+    ['curRent', 'basePct', 'taxDelta', 'capWork'].forEach((id) => document.getElementById(id).addEventListener('input', calc));
+    calc();
+  </script>
+</body>
+</html>

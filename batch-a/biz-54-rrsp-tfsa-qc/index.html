@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 Quebec RRSP vs. TFSA Tax Refund Optimizer (EN/FR)</title>
+  <meta name="description" content="Free 2027 Quebec RRSP vs TFSA calculator (REER vs CELI Québec) combining federal &amp; Revenu Québec marginal tax brackets to estimate your exact tax refund." />
+  <link rel="canonical" href="https://qc-micro-tools.pages.dev/batch-a/biz-54-rrsp-tfsa-qc/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="2027 Quebec RRSP vs. TFSA Tax Refund Optimizer (EN/FR)" />
+  <meta property="og:description" content="Compare 2027 Quebec RRSP tax refunds vs. TFSA tax-free compounding using combined Fed + QC brackets." />
+  <meta property="og:url" content="https://qc-micro-tools.pages.dev/batch-a/biz-54-rrsp-tfsa-qc/" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"2027 Quebec RRSP vs. TFSA Tax Refund Optimizer","url":"https://qc-micro-tools.pages.dev/batch-a/biz-54-rrsp-tfsa-qc/","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"}}</script>
+  <script src="../../shared/i18n.js"></script>
+  <script src="../../shared/ui.js"></script>
+</head>
+<body>
+  <main class="av-container">
+    <section class="av-hero">
+      <h1 data-i18n="title">2027 Quebec RRSP vs. TFSA Optimizer</h1>
+      <p data-i18n="subtitle">Estimate your combined Federal + Revenu Québec marginal tax rate, RRSP refund, and 15-year tax-free growth comparison.</p>
+    </section>
+    <div class="av-grid">
+      <section class="av-card">
+        <h2 data-i18n="inTitle">Income &amp; Contribution</h2>
+        <div class="av-field"><label for="income" data-i18n="f.inc">Taxable Annual Income ($ CAD)</label><input id="income" type="number" value="88000" min="0" step="2000" /></div>
+        <div class="av-field"><label for="contrib" data-i18n="f.con">2027 Contribution Amount ($ CAD)</label><input id="contrib" type="number" value="7500" min="0" step="500" /></div>
+        <div class="av-field"><label for="retRate" data-i18n="f.ret">Expected Annual Return (%)</label><input id="retRate" type="number" value="6.5" min="0" max="15" step="0.5" /></div>
+      </section>
+      <section class="av-card">
+        <h2 data-i18n="outTitle">Quebec Tax &amp; Growth Breakdown</h2>
+        <div class="av-stat-grid">
+          <div class="av-stat"><div class="av-stat-label" data-i18n="r.marg">Est. QC+Fed Marginal Rate</div><div class="av-stat-value" id="outMarg">0%</div></div>
+          <div class="av-stat"><div class="av-stat-label" data-i18n="r.ref">Est. RRSP Tax Refund</div><div class="av-stat-value success" id="outRef">$0</div></div>
+        </div>
+        <table class="av-table">
+          <tbody>
+            <tr><td data-i18n="r.tfsa15">TFSA 15-Yr Tax-Free Value</td><td style="text-align:right;" id="outTfsa15">$0</td></tr>
+            <tr><td data-i18n="r.reer15">RRSP + Reinvested Refund (15-Yr Pre-Tax)</td><td style="text-align:right;" id="outRrsp15">$0</td></tr>
+          </tbody>
+        </table>
+        <div style="margin-top:16px;padding:14px;border-radius:10px;background:#f0fdfa;border:1px solid #99f6e4;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span style="font-size:0.9rem;font-weight:600;color:#0f766e;">Get the Complete 2026–2027 Quebec Finance &amp; Tax Bundle (17+ EN/FR Kits):</span>
+          <a class="av-btn" href="https://sabbath61.gumroad.com/l/awufmh" target="_blank" rel="noopener" style="text-decoration:none;font-size:0.85rem;">Complete Bundle ($19 CAD)</a>
+        </div>
+        <div class="av-ad-slot" data-i18n="shared.ad.placeholder">Sponsored / Affiliate Slot (Active only with consent)</div>
+      </section>
+    </div>
+  </main>
+  <script>
+    AV_I18N.registerTranslations({
+      en: {
+        title: '2027 Quebec RRSP vs. TFSA Optimizer',
+        subtitle: 'Estimate your combined Federal + Revenu Québec marginal tax rate, RRSP refund, and 15-year tax-free growth comparison.',
+        inTitle: 'Income & Contribution', outTitle: 'Quebec Tax & Growth Breakdown',
+        'f.inc': 'Taxable Annual Income ($ CAD)', 'f.con': '2027 Contribution Amount ($ CAD)', 'f.ret': 'Expected Annual Return (%)',
+        'r.marg': 'Est. QC+Fed Marginal Rate', 'r.ref': 'Est. RRSP Tax Refund',
+        'r.tfsa15': 'TFSA 15-Yr Tax-Free Value', 'r.reer15': 'RRSP + Reinvested Refund (15-Yr Pre-Tax)'
+      },
+      fr: {
+        title: 'Optimisateur REER vs CELI Québec 2027',
+        subtitle: 'Estimez votre taux marginal combiné Fédéral + Revenu Québec, votre remboursement REER et la croissance sur 15 ans.',
+        inTitle: 'Revenu et cotisation', outTitle: 'Analyse fiscale Québec',
+        'f.inc': 'Revenu annuel imposable ($ CAD)', 'f.con': 'Montant cotisé en 2027 ($ CAD)', 'f.ret': 'Rendement annuel prévu (%)',
+        'r.marg': 'Taux marginal combiné QC+Féd.', 'r.ref': 'Remboursement REER estimé',
+        'r.tfsa15': 'Valeur CELI libre d’impôt (15 ans)', 'r.reer15': 'REER + remboursement réinvesti (15 ans brut)'
+      }
+    });
+    AV_UI.initShell();
+    function getQcMarginal(inc) {
+      if (inc < 53000) return 0.265;
+      if (inc < 57375) return 0.315;
+      if (inc < 106495) return 0.361;
+      if (inc < 114750) return 0.411;
+      if (inc < 129590) return 0.457;
+      if (inc < 177882) return 0.475;
+      return 0.533;
+    }
+    function calc() {
+      const inc = Math.max(0, Number(document.getElementById('income').value) || 0);
+      const con = Math.max(0, Number(document.getElementById('contrib').value) || 0);
+      const r = Math.max(0, Number(document.getElementById('retRate').value) || 0) / 100;
+      const m = getQcMarginal(inc);
+      const refund = con * m;
+      const mult = Math.pow(1 + r, 15);
+      document.getElementById('outMarg').textContent = (m * 100).toFixed(1) + '%';
+      document.getElementById('outRef').textContent = AV_UI.formatCAD(refund);
+      document.getElementById('outTfsa15').textContent = AV_UI.formatCAD(con * mult);
+      document.getElementById('outRrsp15').textContent = AV_UI.formatCAD((con + refund) * mult);
+    }
+    ['income', 'contrib', 'retRate'].forEach((id) => document.getElementById(id).addEventListener('input', calc));
+    calc();
+  </script>
+</body>
+</html>
